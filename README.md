@@ -15,3 +15,22 @@ A personal read-later app. Paste a link, and a background worker downloads the p
 - Unread / Favorites / Archive, tags, sorting by length ("quick reads first")
 - Weekly reading chart and minutes left in the queue
 
+## Architecture
+
+```
+React (Zustand) ──► FastAPI ──► PostgreSQL   articles, tags, reading state
+                      │
+                      ├──► Redis queue ──► RQ workers ──► fetch page ──► trafilatura
+                      │                        │
+                      │                        ├──► summary (OpenAI or lead)
+                      │                        └──► chunks ──► embeddings ──► Qdrant
+                      └──► search: embed query ──► Qdrant ──► group chunks by article ──► PostgreSQL filters
+```
+
+- **Saving is instant.** The API only stores the link and queues a job. The frontend polls quietly while any article is still "fetching". Several workers can run side by side.
+- **Chunks, not whole articles.** Each article is split on paragraph borders into ~1200 character chunks with a small overlap, and every chunk is embedded with the title in front. A search hit is the best matching chunk, so the result shows the exact passage, and a long article about many things is still found by any of them. Hits are grouped back into articles, then filtered by state and tags in PostgreSQL.
+- **Related articles** use the average vector of an article's chunks as the query, excluding the article itself.
+- **Works without an API key.** Embeddings sit behind a small interface. With `OPENAI_API_KEY` set the app uses `text-embedding-3-small`; without it, a local hashing embedder (words and word pairs hashed into 384 dimensions). The local one only matches shared words, not synonyms, but the whole app runs offline and the tests need no network. Each embedder gets its own Qdrant collection, so switching does not mix vector sizes.
+- **Safe fetching.** The worker downloads any URL a user gives it, so it must not be usable to reach internal services: only http/https, `localhost`, private, link-local (cloud metadata) and `.local`/`.internal` addresses are refused. The host is resolved and checked right before the request, and redirects are followed by hand so every hop is checked again. Pages are limited to 5 MB and must be HTML.
+- **Same link, one row.** URLs are normalised (lower-case host, no fragment, no `utm_*`/`fbclid`), and a unique constraint handles two saves at the same moment. Saving a known link again just adds the new tags.
+
