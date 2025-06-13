@@ -34,3 +34,15 @@ React (Zustand) ──► FastAPI ──► PostgreSQL   articles, tags, reading
 - **Safe fetching.** The worker downloads any URL a user gives it, so it must not be usable to reach internal services: only http/https, `localhost`, private, link-local (cloud metadata) and `.local`/`.internal` addresses are refused. The host is resolved and checked right before the request, and redirects are followed by hand so every hop is checked again. Pages are limited to 5 MB and must be HTML.
 - **Same link, one row.** URLs are normalised (lower-case host, no fragment, no `utm_*`/`fbclid`), and a unique constraint handles two saves at the same moment. Saving a known link again just adds the new tags.
 
+## Run with Docker
+
+```bash
+cp backend/.env.example backend/.env   # optional: put OPENAI_API_KEY there
+docker compose up --build
+docker compose exec api python -m app.demo   # optional: 6 sample articles, no network needed
+```
+
+- App: http://localhost:5173
+- API docs: http://localhost:8000/docs
+- Qdrant dashboard: http://localhost:6333/dashboard
+
