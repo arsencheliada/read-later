@@ -50,3 +50,17 @@ docker compose exec api python -m app.demo   # optional: 6 sample articles, no n
 
 Needs Redis. Qdrant can run in memory for a quick look (the default), but then the API and the worker do not share the index, so start Qdrant too for real use (`docker run -p 6333:6333 qdrant/qdrant`).
 
+```bash
+cd backend
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+export REDIS_URL=redis://localhost:6379/0 QDRANT_URL=http://localhost:6333
+uvicorn app.main:app --reload
+rq worker articles --url $REDIS_URL      # second terminal
+python -m app.demo                        # optional sample articles
+
+cd frontend                               # third terminal
+npm install
+npm run dev
+```
+
