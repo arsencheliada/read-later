@@ -46,3 +46,7 @@ docker compose exec api python -m app.demo   # optional: 6 sample articles, no n
 - API docs: http://localhost:8000/docs
 - Qdrant dashboard: http://localhost:6333/dashboard
 
+## Run locally without Docker
+
+Needs Redis. Qdrant can run in memory for a quick look (the default), but then the API and the worker do not share the index, so start Qdrant too for real use (`docker run -p 6333:6333 qdrant/qdrant`).
+
