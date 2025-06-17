@@ -77,3 +77,19 @@ They cover extraction (boilerplate removed, metadata, reading time, summary), UR
 
 Also run by hand with a real Qdrant server, Redis, an RQ worker and the API: demo articles indexed, a real page saved and extracted in the background, smart search returning the right articles.
 
+## API
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/api/articles` | `{ url, tags? }`, 201 when new, 200 when already saved |
+| `POST` | `/api/articles/import` | `{ text, tags? }` → `{ added, duplicates, invalid }` |
+| `GET` | `/api/articles` | `state=unread\|read\|favorites\|all`, `tag`, `q` (title/site), `sort=newest\|oldest\|shortest\|longest`, `limit`, `offset` |
+| `GET` | `/api/search` | `q`, `state`, `tag`, `limit`, smart search with the matching passage |
+| `GET` | `/api/articles/{id}` | Article with full text |
+| `PATCH` | `/api/articles/{id}` | `{ is_read?, is_favorite?, progress?, tags? }` |
+| `DELETE` | `/api/articles/{id}` | Removes the article and its vectors |
+| `POST` | `/api/articles/{id}/refetch` | Download again (for failed ones) |
+| `GET` | `/api/articles/{id}/related` | Similar articles from the library |
+| `GET` | `/api/tags` | Tags with counts |
+| `GET` | `/api/stats` | Counts, minutes in queue, reads per day for the last week |
+
