@@ -64,3 +64,16 @@ npm install
 npm run dev
 ```
 
+## Tests
+
+```bash
+cd backend
+pytest
+```
+
+22 tests, no network or services needed: HTTP is mocked with `responses`, Redis with `fakeredis` (RQ runs jobs inline), Qdrant runs in local in-memory mode, and the clock and DNS are injected.
+
+They cover extraction (boilerplate removed, metadata, reading time, summary), URL normalisation and duplicates, internal addresses refused when saving, a public name resolving to a private IP, redirects to an internal address, 404 / non-HTML / oversized / empty pages, retrying a failed article, smart search ranking and filters, related articles, re-indexing without duplicate chunks, delete removing vectors, reading progress auto-marking an article read, tags, list filters, sorting and paging, list import, stats, chunking and the summary fallback when OpenAI fails.
+
+Also run by hand with a real Qdrant server, Redis, an RQ worker and the API: demo articles indexed, a real page saved and extracted in the background, smart search returning the right articles.
+
