@@ -93,3 +93,11 @@ Also run by hand with a real Qdrant server, Redis, an RQ worker and the API: dem
 | `GET` | `/api/tags` | Tags with counts |
 | `GET` | `/api/stats` | Counts, minutes in queue, reads per day for the last week |
 
+## With more time
+
+- Accounts, so the app can be shared
+- Browser extension and a share target for saving from the phone
+- Highlights and notes, searchable together with the text
+- "Ask your library": answer a question from the saved articles with citations
+- Alembic migrations instead of `create_all`
+- Hybrid search (Qdrant sparse vectors for exact keywords plus dense vectors)
