@@ -24,3 +24,8 @@ class Settings(BaseSettings):
     allow_private_urls: bool = False
     words_per_minute: int = 230
 
+    @property
+    def cors_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
