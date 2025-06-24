@@ -53,3 +53,4 @@ def main() -> None:
     Base.metadata.create_all(services.session_factory.kw["bind"])
     added = 0
     with services.session_factory() as session:
+        for url, title, tag_names, text in DEMO:
