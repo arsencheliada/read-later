@@ -54,3 +54,7 @@ def main() -> None:
     added = 0
     with services.session_factory() as session:
         for url, title, tag_names, text in DEMO:
+            if session.scalar(select(Article).where(Article.url == url)):
+                continue
+            text = text.strip()
+            tags = []
