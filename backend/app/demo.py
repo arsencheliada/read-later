@@ -48,3 +48,7 @@ The rule of 72 gives a quick estimate: divide 72 by the yearly return to get the
 ]
 
 
+def main() -> None:
+    services = get_services()
+    Base.metadata.create_all(services.session_factory.kw["bind"])
+    added = 0
