@@ -58,3 +58,20 @@ def main() -> None:
                 continue
             text = text.strip()
             tags = []
+            for name in tag_names:
+                tag = session.scalar(select(Tag).where(Tag.name == name)) or Tag(name=name)
+                tags.append(tag)
+            words = len(text.split())
+            article = Article(
+                url=url, title=title, site="example.com", status=READY, content=text, word_count=words,
+                reading_minutes=max(1, math.ceil(words / services.settings.words_per_minute)),
+                summary=services.summarizer.summarize(title, text), created_at=services.clock(),
+                fetched_at=services.clock(), tags=tags,
+            )
+            session.add(article)
+            session.commit()
+            services.index.index_article(article.id, title, text)
+            added += 1
+    print(f"Added {added} demo articles")
+
+
