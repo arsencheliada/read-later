@@ -52,3 +52,4 @@ def main() -> None:
     services = get_services()
     Base.metadata.create_all(services.session_factory.kw["bind"])
     added = 0
+    with services.session_factory() as session:
