@@ -2,3 +2,12 @@
 import hashlib
 import math
 import re
+from typing import Protocol
+
+TOKEN = re.compile(r"\w+", re.UNICODE)
+STOPWORDS = set(
+    "a an and are as at be but by can do for from has have how i if in into is it its of on or our so that the their "
+    "then there these they this to was we were what when which while who will with without you your".split()
+)
+
+
