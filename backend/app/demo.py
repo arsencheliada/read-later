@@ -75,3 +75,5 @@ def main() -> None:
     print(f"Added {added} demo articles")
 
 
+if __name__ == "__main__":
+    main()
