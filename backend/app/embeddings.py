@@ -11,3 +11,7 @@ STOPWORDS = set(
 )
 
 
+class Embedder(Protocol):
+    name: str
+    dim: int
+
