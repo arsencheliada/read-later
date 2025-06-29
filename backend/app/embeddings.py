@@ -18,3 +18,10 @@ class Embedder(Protocol):
     def embed(self, texts: list[str]) -> list[list[float]]: ...
 
 
+class HashingEmbedder:
+    """Feature hashing of words and word pairs. No semantics, but same words land close together,
+    which is enough to run the whole app without an API key."""
+
+    name = "hashing-384"
+    dim = 384
+
