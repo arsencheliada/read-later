@@ -32,3 +32,11 @@ class HashingEmbedder:
         for feat in features:
             counts[feat] = counts.get(feat, 0) + 1
         vec = [0.0] * self.dim
+        for feat, n in counts.items():
+            digest = hashlib.blake2b(feat.encode(), digest_size=8).digest()
+            idx = int.from_bytes(digest[:4], "little") % self.dim
+            weight = 1.0 + math.log(n)  # repeated words count, but not linearly
+            vec[idx] += weight if digest[4] & 1 else -weight
+        norm = math.sqrt(sum(v * v for v in vec)) or 1.0
+        return [v / norm for v in vec]
+
