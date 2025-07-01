@@ -25,3 +25,7 @@ class HashingEmbedder:
     name = "hashing-384"
     dim = 384
 
+    def _vector(self, text: str) -> list[float]:
+        words = [w for w in (t.lower() for t in TOKEN.findall(text)) if w not in STOPWORDS and len(w) > 1]
+        features = words + [f"{a} {b}" for a, b in zip(words, words[1:])]
+        counts: dict[str, int] = {}
