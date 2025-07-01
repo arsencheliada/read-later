@@ -29,3 +29,6 @@ class HashingEmbedder:
         words = [w for w in (t.lower() for t in TOKEN.findall(text)) if w not in STOPWORDS and len(w) > 1]
         features = words + [f"{a} {b}" for a, b in zip(words, words[1:])]
         counts: dict[str, int] = {}
+        for feat in features:
+            counts[feat] = counts.get(feat, 0) + 1
+        vec = [0.0] * self.dim
