@@ -56,3 +56,5 @@ class OpenAIEmbedder:
         self.name = model
         self.dim = self.DIMS.get(model, 1536)
 
+    def embed(self, texts: list[str]) -> list[list[float]]:
+        out: list[list[float]] = []
