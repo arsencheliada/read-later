@@ -44,3 +44,7 @@ class HashingEmbedder:
         return [self._vector(t) for t in texts]
 
 
+class OpenAIEmbedder:
+    DIMS = {"text-embedding-3-small": 1536, "text-embedding-3-large": 3072}
+    BATCH = 64
+
