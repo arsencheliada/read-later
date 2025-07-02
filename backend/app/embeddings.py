@@ -48,3 +48,11 @@ class OpenAIEmbedder:
     DIMS = {"text-embedding-3-small": 1536, "text-embedding-3-large": 3072}
     BATCH = 64
 
+    def __init__(self, api_key: str, model: str):
+        from openai import OpenAI
+
+        self.client = OpenAI(api_key=api_key)
+        self.model = model
+        self.name = model
+        self.dim = self.DIMS.get(model, 1536)
+
