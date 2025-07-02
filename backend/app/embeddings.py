@@ -70,3 +70,4 @@ def chunk_text(text: str, target_chars: int = 1200, overlap_chars: int = 200) ->
     paragraphs = [p.strip() for p in text.split("\n") if p.strip()]
     chunks: list[str] = []
     current = ""
+    for para in paragraphs:
