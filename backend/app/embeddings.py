@@ -58,3 +58,9 @@ class OpenAIEmbedder:
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         out: list[list[float]] = []
+        for i in range(0, len(texts), self.BATCH):
+            resp = self.client.embeddings.create(model=self.model, input=texts[i:i + self.BATCH])
+            out.extend(item.embedding for item in resp.data)
+        return out
+
+
