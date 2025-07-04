@@ -71,3 +71,6 @@ def chunk_text(text: str, target_chars: int = 1200, overlap_chars: int = 200) ->
     chunks: list[str] = []
     current = ""
     for para in paragraphs:
+        while len(para) > target_chars:  # a single huge paragraph
+            cut = para.rfind(" ", 0, target_chars)
+            cut = cut if cut > target_chars // 2 else target_chars
