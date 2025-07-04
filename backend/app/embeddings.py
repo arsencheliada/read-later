@@ -74,3 +74,8 @@ def chunk_text(text: str, target_chars: int = 1200, overlap_chars: int = 200) ->
         while len(para) > target_chars:  # a single huge paragraph
             cut = para.rfind(" ", 0, target_chars)
             cut = cut if cut > target_chars // 2 else target_chars
+            if current:
+                chunks.append(current)
+                current = ""
+            chunks.append(para[:cut].strip())
+            para = para[max(cut - overlap_chars, 0):].strip()
