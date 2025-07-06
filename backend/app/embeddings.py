@@ -79,3 +79,10 @@ def chunk_text(text: str, target_chars: int = 1200, overlap_chars: int = 200) ->
                 current = ""
             chunks.append(para[:cut].strip())
             para = para[max(cut - overlap_chars, 0):].strip()
+        if current and len(current) + len(para) + 1 > target_chars:
+            chunks.append(current)
+            tail = current[-overlap_chars:]
+            space = tail.find(" ")
+            current = (tail[space + 1:] if space != -1 else tail) + "\n" + para
+        else:
+            current = f"{current}\n{para}" if current else para
