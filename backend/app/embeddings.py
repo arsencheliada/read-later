@@ -86,3 +86,6 @@ def chunk_text(text: str, target_chars: int = 1200, overlap_chars: int = 200) ->
             current = (tail[space + 1:] if space != -1 else tail) + "\n" + para
         else:
             current = f"{current}\n{para}" if current else para
+    if current:
+        chunks.append(current)
+    return chunks
