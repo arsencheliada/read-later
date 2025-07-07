@@ -27,3 +27,11 @@ class Extracted:
 
 
 class Fetcher:
+    def __init__(self, timeout: float = 10.0, max_bytes: int = 5_000_000, resolver=system_resolver, allow_private: bool = False):
+        self.timeout = timeout
+        self.max_bytes = max_bytes
+        self.resolver = resolver
+        self.allow_private = allow_private
+        self.session = requests.Session()
+        self.session.headers.update({"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
+
