@@ -16,3 +16,13 @@ class FetchError(Exception):
     pass
 
 
+@dataclass
+class Extracted:
+    final_url: str
+    title: str | None
+    site: str | None
+    author: str | None
+    published: str | None
+    text: str
+
+
