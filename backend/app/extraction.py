@@ -26,3 +26,4 @@ class Extracted:
     text: str
 
 
+class Fetcher:
