@@ -38,3 +38,4 @@ class Fetcher:
     def download(self, url: str) -> tuple[str, str]:
         """Follow redirects by hand so every hop goes through the address check."""
         for _ in range(MAX_REDIRECTS + 1):
+            if not self.allow_private:
