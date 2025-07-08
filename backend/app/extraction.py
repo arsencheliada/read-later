@@ -35,3 +35,5 @@ class Fetcher:
         self.session = requests.Session()
         self.session.headers.update({"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
 
+    def download(self, url: str) -> tuple[str, str]:
+        """Follow redirects by hand so every hop goes through the address check."""
