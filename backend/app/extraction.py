@@ -41,3 +41,5 @@ class Fetcher:
             if not self.allow_private:
                 try:
                     check_resolved(url, self.resolver)
+                except UnsafeUrl as exc:
+                    raise FetchError(str(exc)) from exc
