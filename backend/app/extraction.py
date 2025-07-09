@@ -43,3 +43,5 @@ class Fetcher:
                     check_resolved(url, self.resolver)
                 except UnsafeUrl as exc:
                     raise FetchError(str(exc)) from exc
+            try:
+                resp = self.session.get(url, timeout=self.timeout, allow_redirects=False, stream=True)
