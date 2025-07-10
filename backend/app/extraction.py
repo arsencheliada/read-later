@@ -45,3 +45,5 @@ class Fetcher:
                     raise FetchError(str(exc)) from exc
             try:
                 resp = self.session.get(url, timeout=self.timeout, allow_redirects=False, stream=True)
+            except requests.RequestException as exc:
+                raise FetchError(f"Could not download the page: {exc.__class__.__name__}") from exc
