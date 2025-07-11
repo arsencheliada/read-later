@@ -51,3 +51,6 @@ class Fetcher:
                 url = urljoin(url, resp.headers["Location"])
                 resp.close()
                 continue
+            if resp.status_code >= 400:
+                raise FetchError(f"The site answered {resp.status_code}")
+            ctype = resp.headers.get("Content-Type", "")
