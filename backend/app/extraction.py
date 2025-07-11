@@ -57,3 +57,5 @@ class Fetcher:
             if "html" not in ctype and "xml" not in ctype:
                 raise FetchError(f"Not a web page ({ctype.split(';')[0] or 'unknown type'})")
             body = bytearray()
+            for chunk in resp.iter_content(64 * 1024):
+                body.extend(chunk)
