@@ -54,3 +54,6 @@ class Fetcher:
             if resp.status_code >= 400:
                 raise FetchError(f"The site answered {resp.status_code}")
             ctype = resp.headers.get("Content-Type", "")
+            if "html" not in ctype and "xml" not in ctype:
+                raise FetchError(f"Not a web page ({ctype.split(';')[0] or 'unknown type'})")
+            body = bytearray()
