@@ -66,3 +66,8 @@ class Fetcher:
             return url, body.decode(encoding or "utf-8", errors="replace")
         raise FetchError("Too many redirects")
 
+    def fetch(self, url: str) -> Extracted:
+        final_url, html = self.download(url)
+        return extract(final_url, html)
+
+
