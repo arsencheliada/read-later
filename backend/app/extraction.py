@@ -59,3 +59,10 @@ class Fetcher:
             body = bytearray()
             for chunk in resp.iter_content(64 * 1024):
                 body.extend(chunk)
+                if len(body) > self.max_bytes:
+                    resp.close()
+                    raise FetchError("The page is too large")
+            encoding = resp.encoding if "charset" in ctype.lower() else None
+            return url, body.decode(encoding or "utf-8", errors="replace")
+        raise FetchError("Too many redirects")
+
