@@ -71,3 +71,8 @@ class Fetcher:
         return extract(final_url, html)
 
 
+def _fallback_title(html: str) -> str | None:
+    match = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    return re.sub(r"\s+", " ", match.group(1)).strip() if match else None
+
+
