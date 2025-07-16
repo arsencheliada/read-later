@@ -76,3 +76,8 @@ def _fallback_title(html: str) -> str | None:
     return re.sub(r"\s+", " ", match.group(1)).strip() if match else None
 
 
+def extract(url: str, html: str) -> Extracted:
+    text = trafilatura.extract(html, url=url, include_comments=False, include_tables=False, favor_recall=True) or ""
+    meta = trafilatura.extract_metadata(html, default_url=url)
+    title = (meta.title if meta else None) or _fallback_title(html)
+    site = (meta.sitename if meta else None) or urlsplit(url).hostname
