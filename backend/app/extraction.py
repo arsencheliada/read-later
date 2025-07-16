@@ -81,3 +81,6 @@ def extract(url: str, html: str) -> Extracted:
     meta = trafilatura.extract_metadata(html, default_url=url)
     title = (meta.title if meta else None) or _fallback_title(html)
     site = (meta.sitename if meta else None) or urlsplit(url).hostname
+    if site and site.startswith("www."):
+        site = site[4:]
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
