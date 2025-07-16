@@ -84,3 +84,13 @@ def extract(url: str, html: str) -> Extracted:
     if site and site.startswith("www."):
         site = site[4:]
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text.split()) < 30:
+        raise FetchError("Could not find article text on the page")
+    return Extracted(
+        final_url=url,
+        title=title,
+        site=site,
+        author=meta.author if meta else None,
+        published=meta.date if meta else None,
+        text=text,
+    )
