@@ -25,3 +25,4 @@ class ArticleIndex:
         self.collection = "articles_" + re.sub(r"[^a-z0-9]+", "_", embedder.name.lower())
         self._ensure_collection()
 
+    def _ensure_collection(self) -> None:
