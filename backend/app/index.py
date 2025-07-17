@@ -17,3 +17,4 @@ class Hit:
     snippet: str
 
 
+class ArticleIndex:
