@@ -26,3 +26,8 @@ class ArticleIndex:
         self._ensure_collection()
 
     def _ensure_collection(self) -> None:
+        if not self.client.collection_exists(self.collection):
+            self.client.create_collection(
+                self.collection,
+                vectors_config=qm.VectorParams(size=self.embedder.dim, distance=qm.Distance.COSINE),
+            )
