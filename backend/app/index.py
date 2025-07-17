@@ -10,3 +10,10 @@ from qdrant_client import models as qm
 from .embeddings import Embedder, chunk_text
 
 
+@dataclass
+class Hit:
+    article_id: int
+    score: float
+    snippet: str
+
+
