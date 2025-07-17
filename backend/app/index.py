@@ -4,3 +4,9 @@ import uuid
 import warnings
 from dataclasses import dataclass
 
+from qdrant_client import QdrantClient
+from qdrant_client import models as qm
+
+from .embeddings import Embedder, chunk_text
+
+
