@@ -18,3 +18,10 @@ class Hit:
 
 
 class ArticleIndex:
+    def __init__(self, client: QdrantClient, embedder: Embedder):
+        self.client = client
+        self.embedder = embedder
+        # Switching embedders changes the vector size, so each one gets its own collection.
+        self.collection = "articles_" + re.sub(r"[^a-z0-9]+", "_", embedder.name.lower())
+        self._ensure_collection()
+
