@@ -43,3 +43,19 @@ class ArticleIndex:
     def _article_filter(article_id: int) -> qm.Filter:
         return qm.Filter(must=[qm.FieldCondition(key="article_id", match=qm.MatchValue(value=article_id))])
 
+    def index_article(self, article_id: int, title: str | None, text: str) -> int:
+        self.remove_article(article_id)
+        chunks = chunk_text(text)
+        # The title goes into every chunk: "kubernetes" should find an article titled so
+        # even if a given paragraph never repeats the word.
+        inputs = [f"{title}\n\n{c}" if title else c for c in chunks]
+        vectors = self.embedder.embed(inputs)
+        self.client.upsert(
+            self.collection,
+            points=[
+                qm.PointStruct(id=self._point_id(article_id, i), vector=vec, payload={"article_id": article_id, "chunk": i, "text": chunk})
+                for i, (chunk, vec) in enumerate(zip(chunks, vectors))
+            ],
+        )
+        return len(chunks)
+
