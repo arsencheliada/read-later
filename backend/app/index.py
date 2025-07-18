@@ -39,3 +39,7 @@ class ArticleIndex:
     def _point_id(article_id: int, chunk: int) -> str:
         return str(uuid.uuid5(uuid.NAMESPACE_URL, f"article:{article_id}:{chunk}"))
 
+    @staticmethod
+    def _article_filter(article_id: int) -> qm.Filter:
+        return qm.Filter(must=[qm.FieldCondition(key="article_id", match=qm.MatchValue(value=article_id))])
+
