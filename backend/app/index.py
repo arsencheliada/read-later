@@ -59,3 +59,6 @@ class ArticleIndex:
         )
         return len(chunks)
 
+    def remove_article(self, article_id: int) -> None:
+        self.client.delete(self.collection, points_selector=qm.FilterSelector(filter=self._article_filter(article_id)))
+
