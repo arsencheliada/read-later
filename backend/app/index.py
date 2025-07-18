@@ -35,3 +35,7 @@ class ArticleIndex:
                 warnings.simplefilter("ignore")
                 self.client.create_payload_index(self.collection, "article_id", qm.PayloadSchemaType.INTEGER)
 
+    @staticmethod
+    def _point_id(article_id: int, chunk: int) -> str:
+        return str(uuid.uuid5(uuid.NAMESPACE_URL, f"article:{article_id}:{chunk}"))
+
