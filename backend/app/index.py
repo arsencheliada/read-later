@@ -31,3 +31,7 @@ class ArticleIndex:
                 self.collection,
                 vectors_config=qm.VectorParams(size=self.embedder.dim, distance=qm.Distance.COSINE),
             )
+            with warnings.catch_warnings():  # local mode warns that payload indexes do nothing there
+                warnings.simplefilter("ignore")
+                self.client.create_payload_index(self.collection, "article_id", qm.PayloadSchemaType.INTEGER)
+
