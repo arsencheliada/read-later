@@ -64,3 +64,5 @@ class ArticleIndex:
 
     def _group(self, points, limit: int) -> list[Hit]:
         best: dict[int, Hit] = {}
+        for p in points:
+            aid = p.payload["article_id"]
