@@ -66,3 +66,7 @@ class ArticleIndex:
         best: dict[int, Hit] = {}
         for p in points:
             aid = p.payload["article_id"]
+            if aid not in best or p.score > best[aid].score:
+                best[aid] = Hit(article_id=aid, score=p.score, snippet=p.payload["text"])
+        return sorted(best.values(), key=lambda h: h.score, reverse=True)[:limit]
+
