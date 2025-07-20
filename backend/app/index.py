@@ -62,3 +62,5 @@ class ArticleIndex:
     def remove_article(self, article_id: int) -> None:
         self.client.delete(self.collection, points_selector=qm.FilterSelector(filter=self._article_filter(article_id)))
 
+    def _group(self, points, limit: int) -> list[Hit]:
+        best: dict[int, Hit] = {}
