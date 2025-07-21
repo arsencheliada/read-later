@@ -75,3 +75,5 @@ class ArticleIndex:
         points = self.client.query_points(self.collection, query=vector, limit=limit * 5, with_payload=True).points
         return [h for h in self._group(points, limit) if h.score >= min_score]
 
+    def related(self, article_id: int, limit: int = 5) -> list[Hit]:
+        own, _ = self.client.scroll(self.collection, scroll_filter=self._article_filter(article_id), with_vectors=True, limit=200)
