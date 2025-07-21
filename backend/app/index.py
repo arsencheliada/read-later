@@ -77,3 +77,15 @@ class ArticleIndex:
 
     def related(self, article_id: int, limit: int = 5) -> list[Hit]:
         own, _ = self.client.scroll(self.collection, scroll_filter=self._article_filter(article_id), with_vectors=True, limit=200)
+        if not own:
+            return []
+        dim = len(own[0].vector)
+        centroid = [sum(p.vector[i] for p in own) / len(own) for i in range(dim)]
+        points = self.client.query_points(
+            self.collection,
+            query=centroid,
+            query_filter=qm.Filter(must_not=[qm.FieldCondition(key="article_id", match=qm.MatchValue(value=article_id))]),
+            limit=limit * 5,
+            with_payload=True,
+        ).points
+        return self._group(points, limit)
