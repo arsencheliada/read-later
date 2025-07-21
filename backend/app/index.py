@@ -70,3 +70,8 @@ class ArticleIndex:
                 best[aid] = Hit(article_id=aid, score=p.score, snippet=p.payload["text"])
         return sorted(best.values(), key=lambda h: h.score, reverse=True)[:limit]
 
+    def search(self, query: str, limit: int = 20, min_score: float = 0.0) -> list[Hit]:
+        [vector] = self.embedder.embed([query])
+        points = self.client.query_points(self.collection, query=vector, limit=limit * 5, with_payload=True).points
+        return [h for h in self._group(points, limit) if h.score >= min_score]
+
