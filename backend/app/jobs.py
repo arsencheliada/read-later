@@ -8,3 +8,5 @@ from .services import get_services
 
 def process_article(article_id: int) -> str:
     services = get_services()
+    with services.session_factory() as session:
+        article = session.get(Article, article_id)
