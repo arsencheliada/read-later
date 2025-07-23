@@ -10,3 +10,8 @@ def process_article(article_id: int) -> str:
     services = get_services()
     with services.session_factory() as session:
         article = session.get(Article, article_id)
+        if article is None:  # deleted while it was waiting in the queue
+            return "gone"
+        article.status, article.error = FETCHING, None
+        session.commit()
+
