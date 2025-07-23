@@ -6,3 +6,5 @@ from .models import FAILED, FETCHING, READY, Article
 from .services import get_services
 
 
+def process_article(article_id: int) -> str:
+    services = get_services()
