@@ -32,3 +32,5 @@ def process_article(article_id: int) -> str:
         article.reading_minutes = max(1, math.ceil(words / services.settings.words_per_minute))
         article.summary = services.summarizer.summarize(article.title, page.text)
 
+        try:
+            services.index.index_article(article.id, article.title, page.text)
