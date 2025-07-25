@@ -15,3 +15,5 @@ def process_article(article_id: int) -> str:
         article.status, article.error = FETCHING, None
         session.commit()
 
+        try:
+            page = services.fetcher.fetch(article.url)
