@@ -17,3 +17,18 @@ def process_article(article_id: int) -> str:
 
         try:
             page = services.fetcher.fetch(article.url)
+        except FetchError as exc:
+            article.status, article.error = FAILED, str(exc)[:300]
+            session.commit()
+            return "failed"
+
+        words = len(page.text.split())
+        article.title = (page.title or article.url)[:500]
+        article.site = (page.site or "")[:200] or None
+        article.author = (page.author or "")[:200] or None
+        article.published = page.published
+        article.content = page.text
+        article.word_count = words
+        article.reading_minutes = max(1, math.ceil(words / services.settings.words_per_minute))
+        article.summary = services.summarizer.summarize(article.title, page.text)
+
