@@ -34,3 +34,11 @@ def process_article(article_id: int) -> str:
 
         try:
             services.index.index_article(article.id, article.title, page.text)
+        except Exception as exc:  # keep the text, let the user retry indexing
+            article.status, article.error = FAILED, f"Saved, but indexing failed: {exc.__class__.__name__}"
+            session.commit()
+            return "failed"
+
+        article.status, article.fetched_at = READY, services.clock()
+        session.commit()
+        return "ready"
