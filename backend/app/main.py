@@ -12,3 +12,4 @@ from .schemas import (
 from .services import Services, build_services, set_services
 
 
+def create_app(services: Services | None = None) -> FastAPI:
