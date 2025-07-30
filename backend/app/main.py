@@ -29,3 +29,6 @@ def create_app(services: Services | None = None) -> FastAPI:
     app.state.services = services
     app.add_middleware(CORSMiddleware, allow_origins=services.settings.cors_list, allow_methods=["*"], allow_headers=["*"])
 
+    def get_services_dep(request: Request) -> Services:
+        return request.app.state.services
+
