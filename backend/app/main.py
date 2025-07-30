@@ -33,3 +33,6 @@ def create_app(services: Services | None = None) -> FastAPI:
         return request.app.state.services
 
     def get_session(svc: Services = Depends(get_services_dep)):
+        with svc.session_factory() as session:
+            yield session
+
