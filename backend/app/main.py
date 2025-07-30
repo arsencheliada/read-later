@@ -13,3 +13,9 @@ from .services import Services, build_services, set_services
 
 
 def create_app(services: Services | None = None) -> FastAPI:
+    if services is None:
+        from .config import get_settings
+
+        services = build_services(get_settings())
+    set_services(services)
+
