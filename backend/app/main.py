@@ -32,3 +32,4 @@ def create_app(services: Services | None = None) -> FastAPI:
     def get_services_dep(request: Request) -> Services:
         return request.app.state.services
 
+    def get_session(svc: Services = Depends(get_services_dep)):
