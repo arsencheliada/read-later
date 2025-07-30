@@ -19,3 +19,13 @@ def create_app(services: Services | None = None) -> FastAPI:
         services = build_services(get_settings())
     set_services(services)
 
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        engine = services.session_factory.kw["bind"]
+        Base.metadata.create_all(engine)
+        yield
+
+    app = FastAPI(title="Read Later", version="1.0.0", lifespan=lifespan)
+    app.state.services = services
+    app.add_middleware(CORSMiddleware, allow_origins=services.settings.cors_list, allow_methods=["*"], allow_headers=["*"])
+
