@@ -39,3 +39,5 @@ def create_app(services: Services | None = None) -> FastAPI:
     def handle(fn, *args):
         try:
             return fn(*args)
+        except service.NotFound:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Article not found")
