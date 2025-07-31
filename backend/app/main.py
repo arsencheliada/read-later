@@ -41,3 +41,6 @@ def create_app(services: Services | None = None) -> FastAPI:
             return fn(*args)
         except service.NotFound:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "Article not found")
+        except service.BadRequest as exc:
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
+
