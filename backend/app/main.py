@@ -37,3 +37,5 @@ def create_app(services: Services | None = None) -> FastAPI:
             yield session
 
     def handle(fn, *args):
+        try:
+            return fn(*args)
