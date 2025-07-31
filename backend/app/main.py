@@ -44,3 +44,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         except service.BadRequest as exc:
             raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, str(exc))
 
+    @app.get("/healthz")
+    def healthz():
+        return {"ok": True}
+
