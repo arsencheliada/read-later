@@ -36,3 +36,4 @@ def create_app(services: Services | None = None) -> FastAPI:
         with svc.session_factory() as session:
             yield session
 
+    def handle(fn, *args):
