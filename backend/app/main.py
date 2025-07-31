@@ -54,3 +54,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         response.status_code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
         return article
 
+    @app.post("/api/articles/import", response_model=ImportOut)
+    def import_links(body: ImportIn, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
+        return service.import_urls(session, svc, body.text, body.tags)
+
