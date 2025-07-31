@@ -48,3 +48,9 @@ def create_app(services: Services | None = None) -> FastAPI:
     def healthz():
         return {"ok": True}
 
+    @app.post("/api/articles", response_model=ArticleOut)
+    def add(body: ArticleCreate, response: Response, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
+        article, created = handle(service.add_article, session, svc, body.url, body.tags)
+        response.status_code = status.HTTP_201_CREATED if created else status.HTTP_200_OK
+        return article
+
