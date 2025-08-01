@@ -83,3 +83,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         results = service.semantic_search(session, svc, q, state, tag, limit)
         return [{"article": a, "score": round(h.score, 4), "snippet": h.snippet} for a, h in results]
 
+    @app.get("/api/articles/{article_id}", response_model=ArticleDetail)
+    def detail(article_id: int, session: Session = Depends(get_session)):
+        return handle(service.get_article, session, article_id)
+
