@@ -87,3 +87,7 @@ def create_app(services: Services | None = None) -> FastAPI:
     def detail(article_id: int, session: Session = Depends(get_session)):
         return handle(service.get_article, session, article_id)
 
+    @app.patch("/api/articles/{article_id}", response_model=ArticleOut)
+    def patch(article_id: int, body: ArticlePatch, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
+        return handle(service.update_article, session, svc, article_id, body)
+
