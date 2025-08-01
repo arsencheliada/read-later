@@ -71,3 +71,15 @@ def create_app(services: Services | None = None) -> FastAPI:
         items, total = service.list_articles(session, state, tag, q, sort, limit, offset)
         return {"items": items, "total": total}
 
+    @app.get("/api/search", response_model=list[SearchHit])
+    def search(
+        q: str = Query(min_length=2, max_length=500),
+        state: State = "all",
+        tag: str | None = None,
+        limit: int = Query(default=10, ge=1, le=50),
+        session: Session = Depends(get_session),
+        svc: Services = Depends(get_services_dep),
+    ):
+        results = service.semantic_search(session, svc, q, state, tag, limit)
+        return [{"article": a, "score": round(h.score, 4), "snippet": h.snippet} for a, h in results]
+
