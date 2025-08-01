@@ -58,3 +58,16 @@ def create_app(services: Services | None = None) -> FastAPI:
     def import_links(body: ImportIn, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
         return service.import_urls(session, svc, body.text, body.tags)
 
+    @app.get("/api/articles", response_model=ArticlePage)
+    def list_(
+        state: State = "unread",
+        tag: str | None = None,
+        q: str | None = Query(default=None, max_length=200),
+        sort: str = Query(default="newest", pattern="^(newest|oldest|shortest|longest)$"),
+        limit: int = Query(default=30, ge=1, le=100),
+        offset: int = Query(default=0, ge=0),
+        session: Session = Depends(get_session),
+    ):
+        items, total = service.list_articles(session, state, tag, q, sort, limit, offset)
+        return {"items": items, "total": total}
+
