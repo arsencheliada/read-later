@@ -95,3 +95,7 @@ def create_app(services: Services | None = None) -> FastAPI:
     def delete(article_id: int, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
         handle(service.delete_article, session, svc, article_id)
 
+    @app.post("/api/articles/{article_id}/refetch", response_model=ArticleOut, status_code=status.HTTP_202_ACCEPTED)
+    def refetch(article_id: int, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
+        return handle(service.refetch, session, svc, article_id)
+
