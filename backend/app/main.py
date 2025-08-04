@@ -99,3 +99,8 @@ def create_app(services: Services | None = None) -> FastAPI:
     def refetch(article_id: int, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
         return handle(service.refetch, session, svc, article_id)
 
+    @app.get("/api/articles/{article_id}/related", response_model=list[SearchHit])
+    def related(article_id: int, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
+        results = handle(service.related, session, svc, article_id)
+        return [{"article": a, "score": round(h.score, 4), "snippet": h.snippet} for a, h in results]
+
