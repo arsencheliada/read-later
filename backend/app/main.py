@@ -91,3 +91,7 @@ def create_app(services: Services | None = None) -> FastAPI:
     def patch(article_id: int, body: ArticlePatch, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
         return handle(service.update_article, session, svc, article_id, body)
 
+    @app.delete("/api/articles/{article_id}", status_code=status.HTTP_204_NO_CONTENT)
+    def delete(article_id: int, session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
+        handle(service.delete_article, session, svc, article_id)
+
