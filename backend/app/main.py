@@ -104,3 +104,7 @@ def create_app(services: Services | None = None) -> FastAPI:
         results = handle(service.related, session, svc, article_id)
         return [{"article": a, "score": round(h.score, 4), "snippet": h.snippet} for a, h in results]
 
+    @app.get("/api/tags", response_model=list[TagCount])
+    def tags(session: Session = Depends(get_session)):
+        return service.tag_counts(session)
+
