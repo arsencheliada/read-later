@@ -108,3 +108,12 @@ def create_app(services: Services | None = None) -> FastAPI:
     def tags(session: Session = Depends(get_session)):
         return service.tag_counts(session)
 
+    @app.get("/api/stats", response_model=Stats)
+    def stats_(session: Session = Depends(get_session), svc: Services = Depends(get_services_dep)):
+        return service.stats(session, svc)
+
+    return app
+
+
+# Nothing connects at import time (Redis and Postgres connect lazily), so building the app here is cheap.
+app = create_app()
