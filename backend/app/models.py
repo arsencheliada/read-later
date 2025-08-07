@@ -22,3 +22,16 @@ class Tag(Base):
     name: Mapped[str] = mapped_column(String(40), unique=True)
 
 
+class Article(Base):
+    __tablename__ = "articles"
+    __table_args__ = (UniqueConstraint("url", name="uq_articles_url"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    url: Mapped[str] = mapped_column(String(2048))
+    status: Mapped[str] = mapped_column(String(16), default=QUEUED, index=True)
+    error: Mapped[str | None] = mapped_column(String(300))
+
+    title: Mapped[str | None] = mapped_column(String(500))
+    site: Mapped[str | None] = mapped_column(String(200))
+    author: Mapped[str | None] = mapped_column(String(200))
+    published: Mapped[str | None] = mapped_column(String(32))
