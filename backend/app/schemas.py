@@ -8,3 +8,5 @@ State = Literal["unread", "read", "favorites", "all"]
 
 def clean_tags(tags: list[str]) -> list[str]:
     seen: list[str] = []
+    for tag in tags:
+        t = " ".join(tag.strip().lower().lstrip("#").split())[:40]
