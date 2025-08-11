@@ -12,3 +12,8 @@ def clean_tags(tags: list[str]) -> list[str]:
         t = " ".join(tag.strip().lower().lstrip("#").split())[:40]
         if t and t not in seen:
             seen.append(t)
+    if len(seen) > 10:
+        raise ValueError("At most 10 tags per article")
+    return seen
+
+
