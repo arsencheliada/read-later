@@ -31,3 +31,9 @@ class ImportIn(BaseModel):
     _tags = field_validator("tags")(classmethod(lambda cls, v: clean_tags(v)))
 
 
+class ImportOut(BaseModel):
+    added: int
+    duplicates: int
+    invalid: list[str]
+
+
