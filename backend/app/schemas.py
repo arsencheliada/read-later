@@ -24,3 +24,10 @@ class ArticleCreate(BaseModel):
     _tags = field_validator("tags")(classmethod(lambda cls, v: clean_tags(v)))
 
 
+class ImportIn(BaseModel):
+    text: str = Field(max_length=200_000, description="Links, one per line (any other text is ignored)")
+    tags: list[str] = []
+
+    _tags = field_validator("tags")(classmethod(lambda cls, v: clean_tags(v)))
+
+
