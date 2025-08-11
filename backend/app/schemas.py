@@ -17,3 +17,10 @@ def clean_tags(tags: list[str]) -> list[str]:
     return seen
 
 
+class ArticleCreate(BaseModel):
+    url: str = Field(min_length=4, max_length=2048)
+    tags: list[str] = []
+
+    _tags = field_validator("tags")(classmethod(lambda cls, v: clean_tags(v)))
+
+
