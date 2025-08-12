@@ -37,3 +37,9 @@ class ImportOut(BaseModel):
     invalid: list[str]
 
 
+class ArticlePatch(BaseModel):
+    is_read: bool | None = None
+    is_favorite: bool | None = None
+    progress: int | None = Field(default=None, ge=0, le=100)
+    tags: list[str] | None = None
+
