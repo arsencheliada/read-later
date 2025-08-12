@@ -43,3 +43,9 @@ class ArticlePatch(BaseModel):
     progress: int | None = Field(default=None, ge=0, le=100)
     tags: list[str] | None = None
 
+    @field_validator("tags")
+    @classmethod
+    def _tags(cls, v):
+        return None if v is None else clean_tags(v)
+
+
