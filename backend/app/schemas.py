@@ -49,3 +49,24 @@ class ArticlePatch(BaseModel):
         return None if v is None else clean_tags(v)
 
 
+class ArticleOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    url: str
+    status: str
+    error: str | None
+    title: str | None
+    site: str | None
+    author: str | None
+    published: str | None
+    summary: str | None
+    word_count: int
+    reading_minutes: int
+    is_read: bool
+    is_favorite: bool
+    progress: int
+    created_at: datetime
+    read_at: datetime | None
+    tags: list[str]
+
