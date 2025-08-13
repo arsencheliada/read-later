@@ -80,3 +80,8 @@ class ArticleDetail(ArticleOut):
     content: str | None
 
 
+class ArticlePage(BaseModel):
+    items: list[ArticleOut]
+    total: int
+
+
