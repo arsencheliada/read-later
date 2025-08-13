@@ -70,3 +70,9 @@ class ArticleOut(BaseModel):
     read_at: datetime | None
     tags: list[str]
 
+    @field_validator("tags", mode="before")
+    @classmethod
+    def _tag_names(cls, v):
+        return [t if isinstance(t, str) else t.name for t in v]
+
+
