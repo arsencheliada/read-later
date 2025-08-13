@@ -76,3 +76,7 @@ class ArticleOut(BaseModel):
         return [t if isinstance(t, str) else t.name for t in v]
 
 
+class ArticleDetail(ArticleOut):
+    content: str | None
+
+
