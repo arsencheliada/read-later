@@ -85,3 +85,9 @@ class ArticlePage(BaseModel):
     total: int
 
 
+class SearchHit(BaseModel):
+    article: ArticleOut
+    score: float
+    snippet: str
+
+
