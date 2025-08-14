@@ -91,3 +91,8 @@ class SearchHit(BaseModel):
     snippet: str
 
 
+class TagCount(BaseModel):
+    name: str
+    count: int
+
+
