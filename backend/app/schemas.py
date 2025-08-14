@@ -96,3 +96,13 @@ class TagCount(BaseModel):
     count: int
 
 
+class Stats(BaseModel):
+    total: int
+    unread: int
+    unread_minutes: int
+    favorites: int
+    failed: int
+    read_last_7_days: int
+    minutes_read_last_7_days: int
+    reads_by_day: list[dict]
+    top_tags: list[TagCount]
