@@ -12,3 +12,7 @@ from .urls import UnsafeUrl, check_host_literal, normalize_url
 URL_IN_TEXT = re.compile(r"https?://[^\s<>\"']+", re.I)
 
 
+class NotFound(Exception):
+    pass
+
+
