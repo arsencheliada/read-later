@@ -20,3 +20,4 @@ class BadRequest(Exception):
     pass
 
 
+def _tags(session: Session, names: list[str]) -> list[Tag]:
