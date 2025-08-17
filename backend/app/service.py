@@ -21,3 +21,7 @@ class BadRequest(Exception):
 
 
 def _tags(session: Session, names: list[str]) -> list[Tag]:
+    if not names:
+        return []
+    existing = {t.name: t for t in session.scalars(select(Tag).where(Tag.name.in_(names)))}
+    out = []
