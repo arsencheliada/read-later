@@ -39,3 +39,8 @@ def _prepare_url(services: Services, raw: str) -> str:
         url = normalize_url(raw)
         if not services.settings.allow_private_urls:
             check_host_literal(url)
+    except UnsafeUrl as exc:
+        raise BadRequest(str(exc)) from exc
+    return url
+
+
