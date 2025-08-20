@@ -37,3 +37,5 @@ def _tags(session: Session, names: list[str]) -> list[Tag]:
 def _prepare_url(services: Services, raw: str) -> str:
     try:
         url = normalize_url(raw)
+        if not services.settings.allow_private_urls:
+            check_host_literal(url)
