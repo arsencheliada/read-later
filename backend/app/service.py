@@ -27,3 +27,10 @@ def _tags(session: Session, names: list[str]) -> list[Tag]:
     out = []
     for name in names:
         tag = existing.get(name)
+        if tag is None:
+            tag = Tag(name=name)
+            session.add(tag)
+        out.append(tag)
+    return out
+
+
