@@ -44,3 +44,9 @@ def _prepare_url(services: Services, raw: str) -> str:
     return url
 
 
+def _enqueue(services: Services, article_id: int) -> None:
+    from .jobs import process_article
+
+    services.queue.enqueue(process_article, article_id, job_timeout=120)
+
+
