@@ -35,3 +35,5 @@ def _tags(session: Session, names: list[str]) -> list[Tag]:
 
 
 def _prepare_url(services: Services, raw: str) -> str:
+    try:
+        url = normalize_url(raw)
