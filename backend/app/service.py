@@ -25,3 +25,5 @@ def _tags(session: Session, names: list[str]) -> list[Tag]:
         return []
     existing = {t.name: t for t in session.scalars(select(Tag).where(Tag.name.in_(names)))}
     out = []
+    for name in names:
+        tag = existing.get(name)
