@@ -53,3 +53,4 @@ def _enqueue(services: Services, article_id: int) -> None:
 def add_article(session: Session, services: Services, raw_url: str, tags: list[str]) -> tuple[Article, bool]:
     url = _prepare_url(services, raw_url)
     existing = session.scalar(select(Article).where(Article.url == url))
+    if existing:
