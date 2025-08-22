@@ -75,3 +75,5 @@ def import_urls(session: Session, services: Services, text: str, tags: list[str]
     added = duplicates = 0
     invalid: list[str] = []
     seen: set[str] = set()
+    for raw in URL_IN_TEXT.findall(text):
+        raw = raw.rstrip(").,;]")
