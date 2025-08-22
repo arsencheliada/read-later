@@ -63,3 +63,11 @@ def add_article(session: Session, services: Services, raw_url: str, tags: list[s
     session.add(article)
     try:
         session.commit()
+    except IntegrityError:  # the same link saved twice at the same moment
+        session.rollback()
+        return session.scalar(select(Article).where(Article.url == url)), False
+    _enqueue(services, article.id)
+    session.refresh(article)
+    return article, True
+
+
