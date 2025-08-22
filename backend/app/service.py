@@ -71,3 +71,7 @@ def add_article(session: Session, services: Services, raw_url: str, tags: list[s
     return article, True
 
 
+def import_urls(session: Session, services: Services, text: str, tags: list[str]) -> dict:
+    added = duplicates = 0
+    invalid: list[str] = []
+    seen: set[str] = set()
