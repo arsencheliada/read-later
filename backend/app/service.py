@@ -54,3 +54,10 @@ def add_article(session: Session, services: Services, raw_url: str, tags: list[s
     url = _prepare_url(services, raw_url)
     existing = session.scalar(select(Article).where(Article.url == url))
     if existing:
+        if tags:  # saving a link again with new tags just adds the tags
+            names = sorted({t.name for t in existing.tags} | set(tags))
+            existing.tags = _tags(session, names)
+            session.commit()
+        return existing, False
+    article = Article(url=url, status=QUEUED, created_at=services.clock(), tags=_tags(session, tags))
+    session.add(article)
