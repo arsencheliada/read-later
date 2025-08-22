@@ -61,3 +61,5 @@ def add_article(session: Session, services: Services, raw_url: str, tags: list[s
         return existing, False
     article = Article(url=url, status=QUEUED, created_at=services.clock(), tags=_tags(session, tags))
     session.add(article)
+    try:
+        session.commit()
