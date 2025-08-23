@@ -77,3 +77,5 @@ def import_urls(session: Session, services: Services, text: str, tags: list[str]
     seen: set[str] = set()
     for raw in URL_IN_TEXT.findall(text):
         raw = raw.rstrip(").,;]")
+        try:
+            url = _prepare_url(services, raw)
