@@ -92,3 +92,5 @@ def import_urls(session: Session, services: Services, text: str, tags: list[str]
     return {"added": added, "duplicates": duplicates, "invalid": invalid[:50]}
 
 
+def get_article(session: Session, article_id: int) -> Article:
+    article = session.get(Article, article_id)
