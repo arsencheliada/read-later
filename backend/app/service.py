@@ -82,3 +82,13 @@ def import_urls(session: Session, services: Services, text: str, tags: list[str]
         except BadRequest:
             invalid.append(raw)
             continue
+        if url in seen:
+            duplicates += 1
+            continue
+        seen.add(url)
+        _, created = add_article(session, services, url, tags)
+        added += created
+        duplicates += not created
+    return {"added": added, "duplicates": duplicates, "invalid": invalid[:50]}
+
+
