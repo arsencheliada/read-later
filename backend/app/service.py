@@ -79,3 +79,6 @@ def import_urls(session: Session, services: Services, text: str, tags: list[str]
         raw = raw.rstrip(").,;]")
         try:
             url = _prepare_url(services, raw)
+        except BadRequest:
+            invalid.append(raw)
+            continue
