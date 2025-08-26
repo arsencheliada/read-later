@@ -94,3 +94,8 @@ def import_urls(session: Session, services: Services, text: str, tags: list[str]
 
 def get_article(session: Session, article_id: int) -> Article:
     article = session.get(Article, article_id)
+    if article is None:
+        raise NotFound
+    return article
+
+
