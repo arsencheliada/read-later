@@ -99,3 +99,4 @@ def get_article(session: Session, article_id: int) -> Article:
     return article
 
 
+def _apply_filters(stmt, state: str, tag: str | None):
