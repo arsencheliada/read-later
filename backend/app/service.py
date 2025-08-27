@@ -102,3 +102,5 @@ def get_article(session: Session, article_id: int) -> Article:
 def _apply_filters(stmt, state: str, tag: str | None):
     if state == "unread":
         stmt = stmt.where(Article.is_read.is_(False))
+    elif state == "read":
+        stmt = stmt.where(Article.is_read.is_(True))
