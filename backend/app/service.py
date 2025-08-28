@@ -106,3 +106,16 @@ def _apply_filters(stmt, state: str, tag: str | None):
         stmt = stmt.where(Article.is_read.is_(True))
     elif state == "favorites":
         stmt = stmt.where(Article.is_favorite.is_(True))
+    if tag:
+        stmt = stmt.where(Article.tags.any(Tag.name == tag.lower()))
+    return stmt
+
+
+SORTS = {
+    "newest": (Article.created_at.desc(), Article.id.desc()),
+    "oldest": (Article.created_at.asc(), Article.id.asc()),
+    "shortest": (Article.reading_minutes.asc(), Article.id.desc()),
+    "longest": (Article.reading_minutes.desc(), Article.id.desc()),
+}
+
+
