@@ -104,3 +104,5 @@ def _apply_filters(stmt, state: str, tag: str | None):
         stmt = stmt.where(Article.is_read.is_(False))
     elif state == "read":
         stmt = stmt.where(Article.is_read.is_(True))
+    elif state == "favorites":
+        stmt = stmt.where(Article.is_favorite.is_(True))
