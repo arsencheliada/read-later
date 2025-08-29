@@ -119,3 +119,5 @@ SORTS = {
 }
 
 
+def list_articles(session: Session, state: str, tag: str | None, q: str | None, sort: str, limit: int, offset: int):
+    stmt = _apply_filters(select(Article), state, tag)
