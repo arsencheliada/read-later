@@ -121,3 +121,11 @@ SORTS = {
 
 def list_articles(session: Session, state: str, tag: str | None, q: str | None, sort: str, limit: int, offset: int):
     stmt = _apply_filters(select(Article), state, tag)
+    if q:
+        like = f"%{q.strip()}%"
+        stmt = stmt.where(or_(Article.title.ilike(like), Article.site.ilike(like), Article.url.ilike(like)))
+    total = session.scalar(select(func.count()).select_from(stmt.subquery()))
+    items = session.scalars(stmt.order_by(*SORTS[sort]).limit(limit).offset(offset)).all()
+    return items, total
+
+
