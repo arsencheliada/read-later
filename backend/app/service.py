@@ -131,3 +131,11 @@ def list_articles(session: Session, state: str, tag: str | None, q: str | None, 
 
 def semantic_search(session: Session, services: Services, q: str, state: str, tag: str | None, limit: int):
     hits = services.index.search(q, limit=limit * 3)
+    if not hits:
+        return []
+    ids = [h.article_id for h in hits]
+    stmt = _apply_filters(select(Article).where(Article.id.in_(ids), Article.status == READY), state, tag)
+    articles = {a.id: a for a in session.scalars(stmt)}
+    return [(articles[h.article_id], h) for h in hits if h.article_id in articles][:limit]
+
+
