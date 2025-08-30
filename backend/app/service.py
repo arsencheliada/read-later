@@ -129,3 +129,5 @@ def list_articles(session: Session, state: str, tag: str | None, q: str | None, 
     return items, total
 
 
+def semantic_search(session: Session, services: Services, q: str, state: str, tag: str | None, limit: int):
+    hits = services.index.search(q, limit=limit * 3)
