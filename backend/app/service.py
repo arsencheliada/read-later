@@ -139,3 +139,5 @@ def semantic_search(session: Session, services: Services, q: str, state: str, ta
     return [(articles[h.article_id], h) for h in hits if h.article_id in articles][:limit]
 
 
+def update_article(session: Session, services: Services, article_id: int, patch) -> Article:
+    article = get_article(session, article_id)
