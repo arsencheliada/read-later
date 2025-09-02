@@ -145,3 +145,6 @@ def update_article(session: Session, services: Services, article_id: int, patch)
         article.progress = patch.progress
         if patch.progress >= 95 and patch.is_read is None and not article.is_read:
             patch.is_read = True  # scrolled to the end = read
+    if patch.is_read is not None and patch.is_read != article.is_read:
+        article.is_read = patch.is_read
+        article.read_at = services.clock() if patch.is_read else None
