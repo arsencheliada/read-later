@@ -148,3 +148,5 @@ def update_article(session: Session, services: Services, article_id: int, patch)
     if patch.is_read is not None and patch.is_read != article.is_read:
         article.is_read = patch.is_read
         article.read_at = services.clock() if patch.is_read else None
+        if not patch.is_read:
+            article.progress = 0
