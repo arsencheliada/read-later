@@ -141,3 +141,5 @@ def semantic_search(session: Session, services: Services, q: str, state: str, ta
 
 def update_article(session: Session, services: Services, article_id: int, patch) -> Article:
     article = get_article(session, article_id)
+    if patch.progress is not None:
+        article.progress = patch.progress
