@@ -159,3 +159,10 @@ def update_article(session: Session, services: Services, article_id: int, patch)
     return article
 
 
+def delete_article(session: Session, services: Services, article_id: int) -> None:
+    article = get_article(session, article_id)
+    session.delete(article)
+    session.commit()
+    services.index.remove_article(article_id)
+
+
