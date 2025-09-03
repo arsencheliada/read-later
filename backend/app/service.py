@@ -152,3 +152,10 @@ def update_article(session: Session, services: Services, article_id: int, patch)
             article.progress = 0
     if patch.is_favorite is not None:
         article.is_favorite = patch.is_favorite
+    if patch.tags is not None:
+        article.tags = _tags(session, patch.tags)
+    session.commit()
+    session.refresh(article)
+    return article
+
+
