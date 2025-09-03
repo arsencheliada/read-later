@@ -166,3 +166,12 @@ def delete_article(session: Session, services: Services, article_id: int) -> Non
     services.index.remove_article(article_id)
 
 
+def refetch(session: Session, services: Services, article_id: int) -> Article:
+    article = get_article(session, article_id)
+    article.status, article.error = QUEUED, None
+    session.commit()
+    _enqueue(services, article.id)
+    session.refresh(article)
+    return article
+
+
