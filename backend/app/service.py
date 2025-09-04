@@ -182,3 +182,13 @@ def related(session: Session, services: Services, article_id: int, limit: int = 
     return [(articles[h.article_id], h) for h in hits if h.article_id in articles]
 
 
+def tag_counts(session: Session) -> list[dict]:
+    rows = session.execute(
+        select(Tag.name, func.count(article_tags.c.article_id).label("n"))
+        .join(article_tags, article_tags.c.tag_id == Tag.id)
+        .group_by(Tag.name)
+        .order_by(func.count(article_tags.c.article_id).desc(), Tag.name)
+    )
+    return [{"name": name, "count": n} for name, n in rows]
+
+
