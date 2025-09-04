@@ -175,3 +175,10 @@ def refetch(session: Session, services: Services, article_id: int) -> Article:
     return article
 
 
+def related(session: Session, services: Services, article_id: int, limit: int = 5):
+    get_article(session, article_id)
+    hits = services.index.related(article_id, limit=limit)
+    articles = {a.id: a for a in session.scalars(select(Article).where(Article.id.in_([h.article_id for h in hits])))}
+    return [(articles[h.article_id], h) for h in hits if h.article_id in articles]
+
+
