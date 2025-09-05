@@ -192,3 +192,7 @@ def tag_counts(session: Session) -> list[dict]:
     return [{"name": name, "count": n} for name, n in rows]
 
 
+def stats(session: Session, services: Services) -> dict:
+    now = services.clock()
+    week_ago = now - timedelta(days=7)
+
