@@ -196,3 +196,11 @@ def stats(session: Session, services: Services) -> dict:
     now = services.clock()
     week_ago = now - timedelta(days=7)
 
+    def count(*where):
+        return session.scalar(select(func.count(Article.id)).where(*where)) or 0
+
+    recent = session.execute(
+        select(Article.read_at, Article.reading_minutes).where(Article.is_read.is_(True), Article.read_at >= week_ago)
+    ).all()
+    days = [(now - timedelta(days=i)).date() for i in range(6, -1, -1)]
+    by_day = {d: 0 for d in days}
