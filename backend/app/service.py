@@ -205,3 +205,16 @@ def stats(session: Session, services: Services) -> dict:
     days = [(now - timedelta(days=i)).date() for i in range(6, -1, -1)]
     by_day = {d: 0 for d in days}
     for read_at, _ in recent:
+        if read_at.date() in by_day:
+            by_day[read_at.date()] += 1
+    return {
+        "total": count(),
+        "unread": count(Article.is_read.is_(False)),
+        "unread_minutes": session.scalar(select(func.coalesce(func.sum(Article.reading_minutes), 0)).where(Article.is_read.is_(False))) or 0,
+        "favorites": count(Article.is_favorite.is_(True)),
+        "failed": count(Article.status == FAILED),
+        "read_last_7_days": len(recent),
+        "minutes_read_last_7_days": sum(m for _, m in recent),
+        "reads_by_day": [{"date": d.isoformat(), "count": by_day[d]} for d in days],
+        "top_tags": tag_counts(session)[:8],
+    }
