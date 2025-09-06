@@ -204,3 +204,4 @@ def stats(session: Session, services: Services) -> dict:
     ).all()
     days = [(now - timedelta(days=i)).date() for i in range(6, -1, -1)]
     by_day = {d: 0 for d in days}
+    for read_at, _ in recent:
