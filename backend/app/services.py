@@ -19,3 +19,14 @@ def utcnow() -> datetime:
     return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
+@dataclass
+class Services:
+    settings: Settings
+    session_factory: Callable
+    queue: Queue
+    index: ArticleIndex
+    fetcher: Fetcher
+    summarizer: Summarizer
+    clock: Callable[[], datetime] = field(default=utcnow)
+
+
