@@ -15,3 +15,7 @@ from .index import ArticleIndex
 from .summarize import LeadSummarizer, OpenAISummarizer, Summarizer
 
 
+def utcnow() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
