@@ -30,3 +30,6 @@ class Services:
     clock: Callable[[], datetime] = field(default=utcnow)
 
 
+def build_services(settings: Settings) -> Services:
+    _, session_factory = make_session_factory(settings.database_url)
+    embedder: Embedder
