@@ -33,3 +33,22 @@ class Services:
 def build_services(settings: Settings) -> Services:
     _, session_factory = make_session_factory(settings.database_url)
     embedder: Embedder
+    if settings.openai_api_key:
+        embedder = OpenAIEmbedder(settings.openai_api_key, settings.openai_embedding_model)
+        summarizer: Summarizer = OpenAISummarizer(settings.openai_api_key, settings.openai_summary_model)
+    else:
+        embedder, summarizer = HashingEmbedder(), LeadSummarizer()
+    qdrant = QdrantClient(location=":memory:") if settings.qdrant_url == ":memory:" else QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)
+    return Services(
+        settings=settings,
+        session_factory=session_factory,
+        queue=Queue("articles", connection=Redis.from_url(settings.redis_url)),
+        index=ArticleIndex(qdrant, embedder),
+        fetcher=Fetcher(settings.fetch_timeout_seconds, settings.max_page_bytes, allow_private=settings.allow_private_urls),
+        summarizer=summarizer,
+    )
+
+
+_current: Services | None = None
+
+
