@@ -52,3 +52,8 @@ def build_services(settings: Settings) -> Services:
 _current: Services | None = None
 
 
+def set_services(services: Services) -> None:
+    global _current
+    _current = services
+
+
