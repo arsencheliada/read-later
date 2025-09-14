@@ -60,3 +60,8 @@ def set_services(services: Services) -> None:
 def get_services() -> Services:
     """The RQ worker imports jobs by name, so it finds its services here (built lazily from env)."""
     global _current
+    if _current is None:
+        from .config import get_settings
+
+        _current = build_services(get_settings())
+    return _current
