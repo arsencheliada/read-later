@@ -57,3 +57,6 @@ def set_services(services: Services) -> None:
     _current = services
 
 
+def get_services() -> Services:
+    """The RQ worker imports jobs by name, so it finds its services here (built lazily from env)."""
+    global _current
