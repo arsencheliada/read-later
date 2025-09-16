@@ -8,3 +8,6 @@ class Summarizer(Protocol):
     def summarize(self, title: str | None, text: str) -> str: ...
 
 
+class LeadSummarizer:
+    """No API key: the first sentences of the article, the way a newspaper lead works."""
+
