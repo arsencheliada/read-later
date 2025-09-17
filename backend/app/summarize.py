@@ -11,3 +11,6 @@ class Summarizer(Protocol):
 class LeadSummarizer:
     """No API key: the first sentences of the article, the way a newspaper lead works."""
 
+    def __init__(self, max_chars: int = 320):
+        self.max_chars = max_chars
+
