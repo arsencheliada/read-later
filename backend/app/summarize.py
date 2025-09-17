@@ -18,3 +18,6 @@ class LeadSummarizer:
         first_para = next((p for p in text.split("\n") if len(p.split()) >= 8), text)
         out = ""
         for sentence in SENTENCE_END.split(first_para.strip()):
+            if out and len(out) + len(sentence) + 1 > self.max_chars:
+                break
+            out = f"{out} {sentence}".strip()
