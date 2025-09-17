@@ -14,3 +14,6 @@ class LeadSummarizer:
     def __init__(self, max_chars: int = 320):
         self.max_chars = max_chars
 
+    def summarize(self, title: str | None, text: str) -> str:
+        first_para = next((p for p in text.split("\n") if len(p.split()) >= 8), text)
+        out = ""
