@@ -21,3 +21,8 @@ class LeadSummarizer:
             if out and len(out) + len(sentence) + 1 > self.max_chars:
                 break
             out = f"{out} {sentence}".strip()
+        if len(out) > self.max_chars:
+            out = out[: self.max_chars].rsplit(" ", 1)[0] + "..."
+        return out
+
+
