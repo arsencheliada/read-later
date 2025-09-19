@@ -32,3 +32,11 @@ class OpenAISummarizer:
         "Use the article's language. No intro like 'This article'."
     )
 
+    def __init__(self, api_key: str, model: str, max_input_chars: int = 12_000):
+        from openai import OpenAI
+
+        self.client = OpenAI(api_key=api_key)
+        self.model = model
+        self.max_input_chars = max_input_chars
+        self.fallback = LeadSummarizer()
+
