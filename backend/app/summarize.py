@@ -26,3 +26,9 @@ class LeadSummarizer:
         return out
 
 
+class OpenAISummarizer:
+    PROMPT = (
+        "Summarise the article in 2-3 plain sentences for someone deciding whether to read it. "
+        "Use the article's language. No intro like 'This article'."
+    )
+
