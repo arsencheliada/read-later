@@ -40,3 +40,4 @@ class OpenAISummarizer:
         self.max_input_chars = max_input_chars
         self.fallback = LeadSummarizer()
 
+    def summarize(self, title: str | None, text: str) -> str:
