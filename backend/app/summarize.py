@@ -52,3 +52,6 @@ class OpenAISummarizer:
                 max_tokens=180,
             )
             return (resp.choices[0].message.content or "").strip() or self.fallback.summarize(title, text)
+        except Exception:
+            # A summary is nice to have; a failed call must not fail the whole article.
+            return self.fallback.summarize(title, text)
