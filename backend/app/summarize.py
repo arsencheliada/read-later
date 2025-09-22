@@ -41,3 +41,14 @@ class OpenAISummarizer:
         self.fallback = LeadSummarizer()
 
     def summarize(self, title: str | None, text: str) -> str:
+        try:
+            resp = self.client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": self.PROMPT},
+                    {"role": "user", "content": f"Title: {title or '-'}\n\n{text[: self.max_input_chars]}"},
+                ],
+                temperature=0.2,
+                max_tokens=180,
+            )
+            return (resp.choices[0].message.content or "").strip() or self.fallback.summarize(title, text)
