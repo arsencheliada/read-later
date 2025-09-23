@@ -17,3 +17,5 @@ def normalize_url(raw: str) -> str:
     if "://" not in raw:
         raw = "https://" + raw
     parts = urlsplit(raw)
+    if parts.scheme.lower() not in {"http", "https"}:
+        raise UnsafeUrl("Only http and https links are supported")
