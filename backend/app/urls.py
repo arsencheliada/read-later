@@ -7,3 +7,7 @@ TRACKING_PARAMS = {"fbclid", "gclid", "yclid", "mc_cid", "mc_eid", "ref_src", "i
 BLOCKED_SUFFIXES = (".local", ".internal", ".localhost", ".lan")
 
 
+class UnsafeUrl(ValueError):
+    pass
+
+
