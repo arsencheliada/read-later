@@ -14,3 +14,6 @@ class UnsafeUrl(ValueError):
 def normalize_url(raw: str) -> str:
     """Same article, same row: lower-case host, no fragment, no tracking parameters."""
     raw = raw.strip()
+    if "://" not in raw:
+        raw = "https://" + raw
+    parts = urlsplit(raw)
