@@ -19,3 +19,15 @@ def normalize_url(raw: str) -> str:
     parts = urlsplit(raw)
     if parts.scheme.lower() not in {"http", "https"}:
         raise UnsafeUrl("Only http and https links are supported")
+    if not parts.hostname:
+        raise UnsafeUrl("The link has no host")
+    host = parts.hostname.lower().rstrip(".")
+    netloc = host if parts.port in (None, 80, 443) else f"{host}:{parts.port}"
+    query = [
+        (k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+        if not k.lower().startswith("utm_") and k.lower() not in TRACKING_PARAMS
+    ]
+    path = parts.path or "/"
+    return urlunsplit((parts.scheme.lower(), netloc, path, urlencode(query), ""))
+
+
