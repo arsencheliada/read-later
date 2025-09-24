@@ -38,3 +38,5 @@ def _blocked_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
 def check_host_literal(url: str) -> None:
     """Cheap check when a link is added, before anything is resolved."""
     host = (urlsplit(url).hostname or "").lower()
+    if host == "localhost" or host.endswith(BLOCKED_SUFFIXES):
+        raise UnsafeUrl("Internal addresses are not allowed")
