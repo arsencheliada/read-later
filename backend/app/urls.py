@@ -48,3 +48,7 @@ def check_host_literal(url: str) -> None:
         raise UnsafeUrl("Internal addresses are not allowed")
 
 
+def system_resolver(host: str) -> list[str]:
+    return [info[4][0] for info in socket.getaddrinfo(host, None)]
+
+
