@@ -44,3 +44,7 @@ def check_host_literal(url: str) -> None:
         ip = ipaddress.ip_address(host)
     except ValueError:
         return
+    if _blocked_ip(ip):
+        raise UnsafeUrl("Internal addresses are not allowed")
+
+
