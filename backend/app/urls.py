@@ -52,3 +52,7 @@ def system_resolver(host: str) -> list[str]:
     return [info[4][0] for info in socket.getaddrinfo(host, None)]
 
 
+def check_resolved(url: str, resolver=system_resolver) -> None:
+    """Run again right before every request (and every redirect), so DNS tricks do not get through."""
+    check_host_literal(url)
+    host = urlsplit(url).hostname or ""
