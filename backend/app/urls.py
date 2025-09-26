@@ -56,3 +56,5 @@ def check_resolved(url: str, resolver=system_resolver) -> None:
     """Run again right before every request (and every redirect), so DNS tricks do not get through."""
     check_host_literal(url)
     host = urlsplit(url).hostname or ""
+    try:
+        addresses = resolver(host)
