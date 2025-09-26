@@ -60,3 +60,4 @@ def check_resolved(url: str, resolver=system_resolver) -> None:
         addresses = resolver(host)
     except OSError as exc:
         raise UnsafeUrl(f"Could not resolve {host}") from exc
+    for address in addresses:
