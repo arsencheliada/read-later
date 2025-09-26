@@ -58,3 +58,5 @@ def check_resolved(url: str, resolver=system_resolver) -> None:
     host = urlsplit(url).hostname or ""
     try:
         addresses = resolver(host)
+    except OSError as exc:
+        raise UnsafeUrl(f"Could not resolve {host}") from exc
