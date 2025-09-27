@@ -61,3 +61,5 @@ def check_resolved(url: str, resolver=system_resolver) -> None:
     except OSError as exc:
         raise UnsafeUrl(f"Could not resolve {host}") from exc
     for address in addresses:
+        if _blocked_ip(ipaddress.ip_address(address.split("%")[0])):
+            raise UnsafeUrl("The link points to an internal address")
