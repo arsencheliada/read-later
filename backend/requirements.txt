@@ -1,0 +1,16 @@
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+SQLAlchemy==2.1.10
+pydantic==2.14.4
+pydantic-settings>=2.6
+psycopg[binary]>=3.2
+redis>=5.0
+rq>=2.0
+requests>=2.32
+trafilatura>=2.0
+qdrant-client>=1.12
+openai>=1.50
+pytest==9.2.0
+httpx==0.29.0
+fakeredis>=2.26
+responses>=0.25
