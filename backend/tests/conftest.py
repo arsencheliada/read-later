@@ -10,3 +10,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app.config import Settings
+from app.db import Base
+from app.embeddings import HashingEmbedder
+from app.extraction import Fetcher
+from app.index import ArticleIndex
+from app.main import create_app
