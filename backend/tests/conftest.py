@@ -26,3 +26,6 @@ class Clock:
     def __init__(self):
         self.now = datetime(2030, 3, 10, 9, 0)
 
+    def advance(self, **kw):
+        self.now += timedelta(**kw)
+
