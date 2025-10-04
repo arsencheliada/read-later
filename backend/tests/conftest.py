@@ -29,3 +29,7 @@ class Clock:
     def advance(self, **kw):
         self.now += timedelta(**kw)
 
+    def __call__(self):
+        return self.now
+
+
