@@ -33,3 +33,6 @@ class Clock:
         return self.now
 
 
+class Resolver:
+    """Pretend DNS: everything is public unless a test says otherwise."""
+
