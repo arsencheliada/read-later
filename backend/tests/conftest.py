@@ -22,3 +22,4 @@ from app.summarize import LeadSummarizer
 PUBLIC_IP = "93.184.216.34"
 
 
+class Clock:
