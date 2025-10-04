@@ -16,3 +16,9 @@ from app.embeddings import HashingEmbedder
 from app.extraction import Fetcher
 from app.index import ArticleIndex
 from app.main import create_app
+from app.services import Services
+from app.summarize import LeadSummarizer
+
+PUBLIC_IP = "93.184.216.34"
+
+
