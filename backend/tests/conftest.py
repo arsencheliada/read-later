@@ -23,3 +23,6 @@ PUBLIC_IP = "93.184.216.34"
 
 
 class Clock:
+    def __init__(self):
+        self.now = datetime(2030, 3, 10, 9, 0)
+
