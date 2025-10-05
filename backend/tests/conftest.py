@@ -36,3 +36,6 @@ class Clock:
 class Resolver:
     """Pretend DNS: everything is public unless a test says otherwise."""
 
+    def __init__(self):
+        self.overrides: dict[str, str] = {}
+
