@@ -52,3 +52,8 @@ def page(title: str, paragraphs: list[str]) -> str:
     )
 
 
+@pytest.fixture()
+def clock():
+    return Clock()
+
+
