@@ -57,3 +57,8 @@ def clock():
     return Clock()
 
 
+@pytest.fixture()
+def resolver():
+    return Resolver()
+
+
