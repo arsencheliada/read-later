@@ -43,3 +43,12 @@ class Resolver:
         return [self.overrides.get(host, PUBLIC_IP)]
 
 
+def page(title: str, paragraphs: list[str]) -> str:
+    body = "".join(f"<p>{p}</p>" for p in paragraphs)
+    return (
+        f"<html><head><title>{title} | Example Blog</title><meta property='og:site_name' content='Example Blog'></head>"
+        f"<body><nav>Home About Contact</nav><article><h1>{title}</h1>{body}</article>"
+        f"<footer>Copyright footer text</footer></body></html>"
+    )
+
+
