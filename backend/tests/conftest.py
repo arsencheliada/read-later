@@ -39,3 +39,7 @@ class Resolver:
     def __init__(self):
         self.overrides: dict[str, str] = {}
 
+    def __call__(self, host):
+        return [self.overrides.get(host, PUBLIC_IP)]
+
+
