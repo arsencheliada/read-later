@@ -79,3 +79,7 @@ def services(clock, resolver):
 
 @pytest.fixture()
 def web():
+    with responses.RequestsMock(assert_all_requests_are_fired=False) as mock:
+        yield mock
+
+
