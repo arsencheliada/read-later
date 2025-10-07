@@ -77,3 +77,5 @@ def services(clock, resolver):
     )
 
 
+@pytest.fixture()
+def web():
