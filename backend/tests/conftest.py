@@ -62,3 +62,18 @@ def resolver():
     return Resolver()
 
 
+@pytest.fixture()
+def services(clock, resolver):
+    engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    Base.metadata.create_all(engine)
+    return Services(
+        settings=Settings(cors_origins="http://test", max_page_bytes=200_000),
+        session_factory=sessionmaker(bind=engine, expire_on_commit=False),
+        queue=Queue("articles", connection=fakeredis.FakeStrictRedis(), is_async=False),
+        index=ArticleIndex(QdrantClient(location=":memory:"), HashingEmbedder()),
+        fetcher=Fetcher(timeout=2, max_bytes=200_000, resolver=resolver),
+        summarizer=LeadSummarizer(),
+        clock=clock,
+    )
+
+
