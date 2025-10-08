@@ -83,3 +83,5 @@ def web():
         yield mock
 
 
+@pytest.fixture()
+def client(services, web):
