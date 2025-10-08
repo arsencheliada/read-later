@@ -89,3 +89,5 @@ def client(services, web):
         yield c
 
 
+def serve(web, url: str, title: str, paragraphs: list[str], status: int = 200):
+    web.add(responses.GET, url, body=page(title, paragraphs), status=status, content_type="text/html; charset=utf-8")
