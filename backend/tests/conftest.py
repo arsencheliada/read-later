@@ -85,3 +85,7 @@ def web():
 
 @pytest.fixture()
 def client(services, web):
+    with TestClient(create_app(services)) as c:
+        yield c
+
+
