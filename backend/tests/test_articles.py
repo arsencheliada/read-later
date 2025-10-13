@@ -33,3 +33,13 @@ def test_saving_a_link_fetches_and_extracts_the_article(client, web):
     assert article["tags"] == ["baking", "bread"]
 
 
+def test_same_link_again_returns_existing_and_merges_tags(client, web):
+    serve(web, "https://blog.example/pg", "Postgres indexes", POSTGRES)
+    first = save(client, "https://blog.example/pg", ["db"]).json()
+    again = save(client, "https://BLOG.example/pg?utm_source=twitter#top", ["postgres"])
+    assert again.status_code == 200
+    assert again.json()["id"] == first["id"]
+    assert again.json()["tags"] == ["db", "postgres"]
+    assert client.get("/api/articles").json()["total"] == 1
+
+
