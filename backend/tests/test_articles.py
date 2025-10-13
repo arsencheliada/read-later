@@ -43,3 +43,4 @@ def test_same_link_again_returns_existing_and_merges_tags(client, web):
     assert client.get("/api/articles").json()["total"] == 1
 
 
+def test_internal_addresses_are_refused(client):
