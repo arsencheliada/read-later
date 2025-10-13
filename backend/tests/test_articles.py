@@ -17,3 +17,19 @@ def test_normalize_url():
     assert normalize_url("https://example.com:8443/a") == "https://example.com:8443/a"
 
 
+def test_saving_a_link_fetches_and_extracts_the_article(client, web):
+    serve(web, "https://blog.example/sourdough", "Baking sourdough at home", SOURDOUGH)
+    resp = save(client, "https://blog.example/sourdough?utm_campaign=news", ["Baking", "#bread"])
+    assert resp.status_code == 201
+    article = client.get(f"/api/articles/{resp.json()['id']}").json()
+    assert article["status"] == "ready"
+    assert article["title"] == "Baking sourdough at home"
+    assert article["site"] == "Example Blog"
+    assert article["url"] == "https://blog.example/sourdough"
+    assert "dutch oven" in article["content"]
+    assert "Copyright footer" not in article["content"]  # boilerplate is stripped
+    assert article["word_count"] > 80 and article["reading_minutes"] == 1
+    assert article["summary"].startswith("A sourdough starter is a living culture")
+    assert article["tags"] == ["baking", "bread"]
+
+
