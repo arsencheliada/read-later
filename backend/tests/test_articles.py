@@ -7,3 +7,7 @@ from .conftest import serve
 from .samples import DATABASE_TUNING, POSTGRES, RUNNING, SOURDOUGH
 
 
+def save(client, url, tags=None):
+    return client.post("/api/articles", json={"url": url, "tags": tags or []})
+
+
