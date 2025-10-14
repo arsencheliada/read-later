@@ -44,3 +44,7 @@ def test_same_link_again_returns_existing_and_merges_tags(client, web):
 
 
 def test_internal_addresses_are_refused(client):
+    for url in ["http://localhost:8000/admin", "http://10.0.0.5/", "http://169.254.169.254/latest/meta-data", "ftp://example.com/x", "http://printer.local/"]:
+        assert save(client, url).status_code == 422, url
+
+
