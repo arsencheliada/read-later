@@ -48,3 +48,12 @@ def test_internal_addresses_are_refused(client):
         assert save(client, url).status_code == 422, url
 
 
+def test_hostname_that_resolves_to_a_private_ip_fails_at_fetch_time(client, web, resolver):
+    resolver.overrides["sneaky.example"] = "192.168.1.1"
+    serve(web, "https://sneaky.example/", "Should not be read", SOURDOUGH)
+    article = save(client, "https://sneaky.example/").json()
+    assert article["status"] == "failed"
+    assert "internal address" in article["error"]
+    assert len(web.calls) == 0  # never even connected
+
+
