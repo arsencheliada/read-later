@@ -57,3 +57,14 @@ def test_hostname_that_resolves_to_a_private_ip_fails_at_fetch_time(client, web,
     assert len(web.calls) == 0  # never even connected
 
 
+def test_redirects_are_checked_on_every_hop(client, web, resolver):
+    web.add(responses.GET, "https://short.example/a", status=301, headers={"Location": "https://blog.example/running"})
+    serve(web, "https://blog.example/running", "Training for a 10k", RUNNING)
+    assert save(client, "https://short.example/a").json()["status"] == "ready"
+
+    resolver.overrides["metadata.example"] = "169.254.169.254"
+    web.add(responses.GET, "https://short.example/b", status=302, headers={"Location": "http://metadata.example/latest"})
+    bad = save(client, "https://short.example/b").json()
+    assert bad["status"] == "failed" and "internal" in bad["error"]
+
+
