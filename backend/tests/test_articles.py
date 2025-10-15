@@ -68,3 +68,15 @@ def test_redirects_are_checked_on_every_hop(client, web, resolver):
     assert bad["status"] == "failed" and "internal" in bad["error"]
 
 
+def test_failures_are_reported_and_can_be_retried(client, web):
+    web.add(responses.GET, "https://blog.example/missing", status=404, body="nope")
+    article = save(client, "https://blog.example/missing").json()
+    assert article["status"] == "failed" and article["error"] == "The site answered 404"
+
+    web.replace(responses.GET, "https://blog.example/missing", body=__import__("tests.conftest", fromlist=["page"]).page("Back online", RUNNING), content_type="text/html")
+    retried = client.post(f"/api/articles/{article['id']}/refetch")
+    assert retried.status_code == 202
+    assert retried.json()["status"] == "ready"
+    assert retried.json()["error"] is None
+
+
