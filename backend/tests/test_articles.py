@@ -91,3 +91,7 @@ def test_non_html_and_oversized_pages_fail(client, web):
     assert save(client, "https://blog.example/empty").json()["error"] == "Could not find article text on the page"
 
 
+def test_job_for_deleted_article_is_a_no_op(client, web, services):
+    assert process_article(999) == "gone"
+
+
