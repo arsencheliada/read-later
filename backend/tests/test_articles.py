@@ -80,3 +80,14 @@ def test_failures_are_reported_and_can_be_retried(client, web):
     assert retried.json()["error"] is None
 
 
+def test_non_html_and_oversized_pages_fail(client, web):
+    web.add(responses.GET, "https://files.example/report.pdf", body=b"%PDF-1.7", content_type="application/pdf")
+    assert "Not a web page" in save(client, "https://files.example/report.pdf").json()["error"]
+
+    serve(web, "https://blog.example/huge", "Huge", ["word " * 60_000])
+    assert save(client, "https://blog.example/huge").json()["error"] == "The page is too large"
+
+    web.add(responses.GET, "https://blog.example/empty", body="<html><body><p>Hi</p></body></html>", content_type="text/html")
+    assert save(client, "https://blog.example/empty").json()["error"] == "Could not find article text on the page"
+
+
