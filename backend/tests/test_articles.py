@@ -153,3 +153,12 @@ def test_import_from_pasted_text(client, web):
     assert client.get("/api/articles?tag=imported").json()["total"] == 2
 
 
+def test_delete(client, web):
+    serve(web, "https://blog.example/bread", "Sourdough", SOURDOUGH)
+    aid = save(client, "https://blog.example/bread").json()["id"]
+    assert client.delete(f"/api/articles/{aid}").status_code == 204
+    assert client.get(f"/api/articles/{aid}").status_code == 404
+    assert client.get("/api/search?q=sourdough starter").json() == []
+    assert client.delete(f"/api/articles/{aid}").status_code == 404
+
+
