@@ -113,3 +113,7 @@ def test_patch_read_state_progress_and_tags(client, web, clock):
     assert client.get("/api/tags").json() == [{"name": "perf", "count": 1}, {"name": "sql", "count": 1}]
 
 
+def test_tag_validation(client):
+    assert save(client, "https://blog.example/x", [f"t{i}" for i in range(11)]).status_code == 422
+
+
