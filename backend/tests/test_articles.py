@@ -139,3 +139,17 @@ def test_list_filters_sorting_keyword_and_paging(client, web, clock):
     assert "content" not in page2["items"][0]  # list stays light
 
 
+def test_import_from_pasted_text(client, web):
+    serve(web, "https://blog.example/bread", "Sourdough", SOURDOUGH)
+    serve(web, "https://blog.example/pg", "Postgres", POSTGRES)
+    text = """My reading list:
+    - https://blog.example/bread
+    - (https://blog.example/pg).
+    - https://blog.example/bread?utm_source=mail
+    - http://127.0.0.1/secret
+    """
+    result = client.post("/api/articles/import", json={"text": text, "tags": ["imported"]}).json()
+    assert result == {"added": 2, "duplicates": 1, "invalid": ["http://127.0.0.1/secret"]}
+    assert client.get("/api/articles?tag=imported").json()["total"] == 2
+
+
