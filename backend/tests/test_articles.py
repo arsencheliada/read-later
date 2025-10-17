@@ -95,3 +95,21 @@ def test_job_for_deleted_article_is_a_no_op(client, web, services):
     assert process_article(999) == "gone"
 
 
+def test_patch_read_state_progress_and_tags(client, web, clock):
+    serve(web, "https://blog.example/pg", "Postgres indexes", POSTGRES)
+    aid = save(client, "https://blog.example/pg", ["db"]).json()["id"]
+
+    halfway = client.patch(f"/api/articles/{aid}", json={"progress": 50}).json()
+    assert halfway["progress"] == 50 and halfway["is_read"] is False
+
+    clock.advance(minutes=5)
+    done = client.patch(f"/api/articles/{aid}", json={"progress": 100}).json()
+    assert done["is_read"] is True and done["read_at"] == "2030-03-10T09:05:00"
+
+    reset = client.patch(f"/api/articles/{aid}", json={"is_read": False, "is_favorite": True, "tags": ["SQL", " sql ", "perf"]}).json()
+    assert reset["is_read"] is False and reset["read_at"] is None and reset["progress"] == 0
+    assert reset["is_favorite"] is True
+    assert reset["tags"] == ["perf", "sql"]
+    assert client.get("/api/tags").json() == [{"name": "perf", "count": 1}, {"name": "sql", "count": 1}]
+
+
