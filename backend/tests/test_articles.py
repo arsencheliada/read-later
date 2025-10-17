@@ -118,3 +118,24 @@ def test_tag_validation(client):
 
 
 def test_list_filters_sorting_keyword_and_paging(client, web, clock):
+    for slug, title, text in [("bread", "Sourdough", SOURDOUGH), ("pg", "Postgres indexes", POSTGRES), ("run", "Running plan", RUNNING * 4)]:
+        serve(web, f"https://blog.example/{slug}", title, text)
+        save(client, f"https://blog.example/{slug}", ["tech"] if slug == "pg" else [])
+        clock.advance(hours=1)
+    ids = {a["title"]: a["id"] for a in client.get("/api/articles?state=all").json()["items"]}
+    client.patch(f"/api/articles/{ids['Sourdough']}", json={"is_read": True})
+    client.patch(f"/api/articles/{ids['Running plan']}", json={"is_favorite": True})
+
+    titles = lambda qs: [a["title"] for a in client.get(f"/api/articles?{qs}").json()["items"]]
+    assert titles("") == ["Running plan", "Postgres indexes"]  # default: unread, newest first
+    assert titles("state=all&sort=oldest") == ["Sourdough", "Postgres indexes", "Running plan"]
+    assert titles("state=all&sort=longest")[0] == "Running plan"
+    assert titles("state=read") == ["Sourdough"]
+    assert titles("state=favorites") == ["Running plan"]
+    assert titles("state=all&tag=tech") == ["Postgres indexes"]
+    assert titles("state=all&q=postgres") == ["Postgres indexes"]
+    page2 = client.get("/api/articles?state=all&limit=2&offset=2").json()
+    assert page2["total"] == 3 and len(page2["items"]) == 1
+    assert "content" not in page2["items"][0]  # list stays light
+
+
