@@ -162,3 +162,19 @@ def test_delete(client, web):
     assert client.delete(f"/api/articles/{aid}").status_code == 404
 
 
+def test_stats(client, web, clock):
+    serve(web, "https://blog.example/bread", "Sourdough", SOURDOUGH)
+    serve(web, "https://blog.example/run", "Running", RUNNING * 3)
+    a = save(client, "https://blog.example/bread", ["food"]).json()
+    save(client, "https://blog.example/run", ["sport", "food"])
+    web.add(responses.GET, "https://blog.example/gone", status=410)
+    save(client, "https://blog.example/gone")
+    client.patch(f"/api/articles/{a['id']}", json={"is_read": True})
+
+    stats = client.get("/api/stats").json()
+    assert stats["total"] == 3 and stats["unread"] == 2 and stats["failed"] == 1
+    assert stats["unread_minutes"] == 2
+    assert stats["read_last_7_days"] == 1 and stats["minutes_read_last_7_days"] == 1
+    assert stats["reads_by_day"][-1] == {"date": "2030-03-10", "count": 1}
+    assert len(stats["reads_by_day"]) == 7
+    assert stats["top_tags"][0] == {"name": "food", "count": 2}
