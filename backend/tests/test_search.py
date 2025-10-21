@@ -20,3 +20,14 @@ def load_library(client, web):
     return ids
 
 
+def test_search_finds_articles_by_content_not_just_title(client, web):
+    ids = load_library(client, web)
+    hits = client.get("/api/search", params={"q": "wild yeast starter flour"}).json()
+    assert hits[0]["article"]["id"] == ids["bread"]
+    assert "yeast" in hits[0]["snippet"]
+
+    hits = client.get("/api/search", params={"q": "index scan query planner"}).json()
+    assert {h["article"]["id"] for h in hits[:2]} == {ids["pg"], ids["tuning"]}
+    assert hits[0]["score"] >= hits[-1]["score"]
+
+
