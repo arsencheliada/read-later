@@ -40,3 +40,11 @@ def test_search_respects_filters(client, web):
     assert [h["article"]["id"] for h in tagged] == [ids["pg"]]
 
 
+def test_related_articles(client, web):
+    ids = load_library(client, web)
+    related = client.get(f"/api/articles/{ids['pg']}/related").json()
+    assert related[0]["article"]["id"] == ids["tuning"]
+    assert ids["pg"] not in [r["article"]["id"] for r in related]
+    assert client.get("/api/articles/999/related").status_code == 404
+
+
