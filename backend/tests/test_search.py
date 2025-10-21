@@ -48,3 +48,11 @@ def test_related_articles(client, web):
     assert client.get("/api/articles/999/related").status_code == 404
 
 
+def test_refetch_reindexes_without_duplicates(client, web, services):
+    ids = load_library(client, web)
+    client.post(f"/api/articles/{ids['bread']}/refetch")
+    points, _ = services.index.client.scroll(services.index.collection, limit=1000)
+    chunks_for_bread = [p for p in points if p.payload["article_id"] == ids["bread"]]
+    assert len(chunks_for_bread) == len({p.payload["chunk"] for p in chunks_for_bread})
+
+
