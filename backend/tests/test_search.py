@@ -31,3 +31,12 @@ def test_search_finds_articles_by_content_not_just_title(client, web):
     assert hits[0]["score"] >= hits[-1]["score"]
 
 
+def test_search_respects_filters(client, web):
+    ids = load_library(client, web)
+    client.patch(f"/api/articles/{ids['pg']}", json={"is_read": True, "tags": ["work"]})
+    unread = client.get("/api/search", params={"q": "index scan query planner", "state": "unread"}).json()
+    assert ids["pg"] not in [h["article"]["id"] for h in unread]
+    tagged = client.get("/api/search", params={"q": "index scan", "tag": "work"}).json()
+    assert [h["article"]["id"] for h in tagged] == [ids["pg"]]
+
+
