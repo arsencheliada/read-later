@@ -62,3 +62,9 @@ def test_chunking_keeps_all_text_with_overlap():
     chunks = chunk_text(text, target_chars=800, overlap_chars=150)
     assert len(chunks) > 3
     assert all(len(c) <= 800 + 400 for c in chunks)
+    for i in range(12):
+        assert any(f"Paragraph {i} " in c for c in chunks)
+    one_long = chunk_text("word " * 1000, target_chars=500, overlap_chars=100)
+    assert len(one_long) >= 9 and all(len(c) <= 500 for c in one_long)
+
+
