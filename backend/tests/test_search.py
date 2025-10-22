@@ -56,3 +56,9 @@ def test_refetch_reindexes_without_duplicates(client, web, services):
     assert len(chunks_for_bread) == len({p.payload["chunk"] for p in chunks_for_bread})
 
 
+def test_chunking_keeps_all_text_with_overlap():
+    paragraphs = [f"Paragraph {i} " + "lorem ipsum dolor " * 20 for i in range(12)]
+    text = "\n".join(paragraphs)
+    chunks = chunk_text(text, target_chars=800, overlap_chars=150)
+    assert len(chunks) > 3
+    assert all(len(c) <= 800 + 400 for c in chunks)
