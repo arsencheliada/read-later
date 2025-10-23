@@ -84,3 +84,4 @@ def test_lead_summary_and_openai_fallback():
     summarizer = OpenAISummarizer.__new__(OpenAISummarizer)
     summarizer.model, summarizer.max_input_chars, summarizer.fallback = "m", 1000, LeadSummarizer()
 
+    class Broken:
