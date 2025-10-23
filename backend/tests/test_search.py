@@ -76,3 +76,11 @@ def test_hashing_embedder_is_deterministic_and_normalised():
     assert sum(x * y for x, y in zip(a, c)) < 0.5
 
 
+def test_lead_summary_and_openai_fallback():
+    text = "Short.\nThe first real paragraph has enough words to count as a lead. It goes on for a while. " + "More text here. " * 40
+    lead = LeadSummarizer(max_chars=120).summarize("T", text)
+    assert lead.startswith("The first real paragraph") and len(lead) <= 123
+
+    summarizer = OpenAISummarizer.__new__(OpenAISummarizer)
+    summarizer.model, summarizer.max_input_chars, summarizer.fallback = "m", 1000, LeadSummarizer()
+
