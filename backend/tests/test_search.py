@@ -68,3 +68,11 @@ def test_chunking_keeps_all_text_with_overlap():
     assert len(one_long) >= 9 and all(len(c) <= 500 for c in one_long)
 
 
+def test_hashing_embedder_is_deterministic_and_normalised():
+    emb = HashingEmbedder()
+    a, b, c = emb.embed(["postgres index scan", "postgres index scan", "baking bread at home"])
+    assert a == b and len(a) == emb.dim
+    assert math.isclose(sum(x * x for x in a), 1.0, rel_tol=1e-9)
+    assert sum(x * y for x, y in zip(a, c)) < 0.5
+
+
