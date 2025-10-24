@@ -86,3 +86,4 @@ def test_lead_summary_and_openai_fallback():
 
     class Broken:
         class chat:
+            class completions:
