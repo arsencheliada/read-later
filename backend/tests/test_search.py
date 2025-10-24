@@ -87,3 +87,9 @@ def test_lead_summary_and_openai_fallback():
     class Broken:
         class chat:
             class completions:
+                @staticmethod
+                def create(**_):
+                    raise TimeoutError
+
+    summarizer.client = Broken()
+    assert summarizer.summarize("T", text).startswith("The first real paragraph")
