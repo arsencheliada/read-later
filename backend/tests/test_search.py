@@ -85,3 +85,4 @@ def test_lead_summary_and_openai_fallback():
     summarizer.model, summarizer.max_input_chars, summarizer.fallback = "m", 1000, LeadSummarizer()
 
     class Broken:
+        class chat:
