@@ -5,3 +5,7 @@ import ArticleList from "./components/ArticleList";
 import Reader from "./components/Reader";
 
 const readRoute = () => {
+  const m = window.location.hash.match(/^#\/a\/(\d+)/);
+  return m ? Number(m[1]) : null;
+};
+
