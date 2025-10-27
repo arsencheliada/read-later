@@ -4,3 +4,4 @@ import Sidebar from "./components/Sidebar";
 import ArticleList from "./components/ArticleList";
 import Reader from "./components/Reader";
 
+const readRoute = () => {
