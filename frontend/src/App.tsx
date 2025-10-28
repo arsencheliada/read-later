@@ -9,3 +9,4 @@ const readRoute = () => {
   return m ? Number(m[1]) : null;
 };
 
+export default function App() {
