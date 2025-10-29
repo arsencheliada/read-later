@@ -12,3 +12,6 @@ const readRoute = () => {
 export default function App() {
   const [openId, setOpenId] = useState<number | null>(readRoute);
   const { load, loadSidebar, error, notice, dismiss } = useStore();
+  const pending = useStore(selectPending);
+
+  useEffect(() => {
