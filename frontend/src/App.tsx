@@ -15,3 +15,10 @@ export default function App() {
   const pending = useStore(selectPending);
 
   useEffect(() => {
+    const onHash = () => setOpenId(readRoute());
+    window.addEventListener("hashchange", onHash);
+    void load();
+    void loadSidebar();
+    return () => window.removeEventListener("hashchange", onHash);
+  }, [load, loadSidebar]);
+
