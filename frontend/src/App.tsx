@@ -22,3 +22,6 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, [load, loadSidebar]);
 
+  // While a link is being fetched in the background, refresh quietly until it is done.
+  useEffect(() => {
+    if (!pending) return;
