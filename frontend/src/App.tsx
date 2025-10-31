@@ -25,3 +25,12 @@ export default function App() {
   // While a link is being fetched in the background, refresh quietly until it is done.
   useEffect(() => {
     if (!pending) return;
+    const t = setInterval(() => {
+      void load({ quiet: true });
+      void loadSidebar();
+    }, 2000);
+    return () => clearInterval(t);
+  }, [pending, load, loadSidebar]);
+
+  useEffect(() => {
+    if (!notice) return;
