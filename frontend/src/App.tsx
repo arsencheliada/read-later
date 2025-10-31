@@ -34,3 +34,21 @@ export default function App() {
 
   useEffect(() => {
     if (!notice) return;
+    const t = setTimeout(dismiss, 4000);
+    return () => clearTimeout(t);
+  }, [notice, dismiss]);
+
+  return (
+    <div className="layout">
+      <Sidebar />
+      <main>
+        {(error || notice) && (
+          <div className={error ? "toast error" : "toast"} onClick={dismiss}>
+            {error ?? notice}
+          </div>
+        )}
+        {openId ? <Reader id={openId} key={openId} /> : <ArticleList />}
+      </main>
+    </div>
+  );
+}
