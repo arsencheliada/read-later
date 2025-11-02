@@ -3,3 +3,22 @@ const BASE = (import.meta.env.VITE_API_URL ?? "http://localhost:8000") + "/api";
 export type ArticleState = "unread" | "read" | "favorites" | "all";
 export type Sort = "newest" | "oldest" | "shortest" | "longest";
 
+export type Article = {
+  id: number;
+  url: string;
+  status: "queued" | "fetching" | "ready" | "failed";
+  error: string | null;
+  title: string | null;
+  site: string | null;
+  author: string | null;
+  published: string | null;
+  summary: string | null;
+  word_count: number;
+  reading_minutes: number;
+  is_read: boolean;
+  is_favorite: boolean;
+  progress: number;
+  created_at: string;
+  read_at: string | null;
+  tags: string[];
+};
