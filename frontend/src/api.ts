@@ -24,3 +24,4 @@ export type Article = {
 };
 export type ArticleDetail = Article & { content: string | null };
 export type SearchHit = { article: Article; score: number; snippet: string };
+export type TagCount = { name: string; count: number };
