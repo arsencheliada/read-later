@@ -22,3 +22,4 @@ export type Article = {
   read_at: string | null;
   tags: string[];
 };
+export type ArticleDetail = Article & { content: string | null };
