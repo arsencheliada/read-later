@@ -23,3 +23,4 @@ export type Article = {
   tags: string[];
 };
 export type ArticleDetail = Article & { content: string | null };
+export type SearchHit = { article: Article; score: number; snippet: string };
