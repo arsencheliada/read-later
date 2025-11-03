@@ -25,3 +25,14 @@ export type Article = {
 export type ArticleDetail = Article & { content: string | null };
 export type SearchHit = { article: Article; score: number; snippet: string };
 export type TagCount = { name: string; count: number };
+export type Stats = {
+  total: number;
+  unread: number;
+  unread_minutes: number;
+  favorites: number;
+  failed: number;
+  read_last_7_days: number;
+  minutes_read_last_7_days: number;
+  reads_by_day: { date: string; count: number }[];
+  top_tags: TagCount[];
+};
