@@ -36,3 +36,5 @@ export type Stats = {
   reads_by_day: { date: string; count: number }[];
   top_tags: TagCount[];
 };
+export type ArticlePatch = Partial<Pick<Article, "is_read" | "is_favorite" | "progress" | "tags">>;
+
