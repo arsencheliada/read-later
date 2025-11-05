@@ -39,3 +39,5 @@ export type Stats = {
 export type ArticlePatch = Partial<Pick<Article, "is_read" | "is_favorite" | "progress" | "tags">>;
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const resp = await fetch(BASE + path, { headers: { "Content-Type": "application/json" }, ...init });
+  if (!resp.ok) {
