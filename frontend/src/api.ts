@@ -42,3 +42,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const resp = await fetch(BASE + path, { headers: { "Content-Type": "application/json" }, ...init });
   if (!resp.ok) {
     const body = await resp.json().catch(() => null);
+    const detail = body?.detail;
+    throw new Error(typeof detail === "string" ? detail : Array.isArray(detail) ? detail[0]?.msg : `Request failed (${resp.status})`);
+  }
+  return (resp.status === 204 ? undefined : await resp.json()) as T;
+}
+
