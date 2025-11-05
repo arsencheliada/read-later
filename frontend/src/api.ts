@@ -48,3 +48,6 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return (resp.status === 204 ? undefined : await resp.json()) as T;
 }
 
+const qs = (params: Record<string, string | number | undefined | null>) =>
+  new URLSearchParams(Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== "").map(([k, v]) => [k, String(v)])).toString();
+
