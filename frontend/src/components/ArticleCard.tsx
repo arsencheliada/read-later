@@ -1,3 +1,5 @@
 import type { Article } from "../api";
 import { useStore } from "../store";
 
+export default function ArticleCard({ article, snippet, score }: { article: Article; snippet?: string; score?: number }) {
+  const { patch, remove, refetch, setFilter } = useStore();
