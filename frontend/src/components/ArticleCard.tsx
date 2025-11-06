@@ -5,3 +5,4 @@ export default function ArticleCard({ article, snippet, score }: { article: Arti
   const { patch, remove, refetch, setFilter } = useStore();
   const pending = article.status === "queued" || article.status === "fetching";
   const failed = article.status === "failed";
+  const open = () => {
