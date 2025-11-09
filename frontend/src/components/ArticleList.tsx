@@ -8,3 +8,5 @@ const TITLES = { unread: "Unread", favorites: "Favorites", read: "Archive", all:
 export default function ArticleList() {
   const { state, tag, sort, query, semantic, items, total, hits, loading, setFilter, setQuery, load } = useStore();
   const [text, setText] = useState(query);
+  const [mode, setMode] = useState(semantic);
+
