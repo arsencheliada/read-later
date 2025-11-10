@@ -13,3 +13,7 @@ export default function ArticleList() {
   // Search as you type, but not on every keystroke.
   useEffect(() => {
     if (text === query && mode === semantic) return;
+    const t = setTimeout(() => setQuery(text, mode), 350);
+    return () => clearTimeout(t);
+  }, [text, mode, query, semantic, setQuery]);
+
