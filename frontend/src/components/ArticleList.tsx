@@ -45,3 +45,33 @@ export default function ArticleList() {
             <option value="newest">Newest</option>
             <option value="oldest">Oldest</option>
             <option value="shortest">Quick reads first</option>
+            <option value="longest">Long reads first</option>
+          </select>
+        )}
+      </div>
+
+      {loading && items.length === 0 && !hits && <p className="muted">Loading...</p>}
+
+      {searching ? (
+        hits.length === 0 ? (
+          <p className="empty">Nothing matches. Smart search looks inside the text of fetched articles.</p>
+        ) : (
+          hits.map((h) => <ArticleCard key={h.article.id} article={h.article} snippet={h.snippet} score={h.score} />)
+        )
+      ) : items.length === 0 && !loading ? (
+        <p className="empty">{state === "unread" ? "Nothing left to read. Paste a link on the left to save something." : "No articles here yet."}</p>
+      ) : (
+        <>
+          {items.map((a) => (
+            <ArticleCard key={a.id} article={a} />
+          ))}
+          {items.length < total && (
+            <button className="more" onClick={() => load({ more: true })}>
+              Show more ({total - items.length})
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
