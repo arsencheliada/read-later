@@ -10,3 +10,6 @@ export default function ArticleList() {
   const [text, setText] = useState(query);
   const [mode, setMode] = useState(semantic);
 
+  // Search as you type, but not on every keystroke.
+  useEffect(() => {
+    if (text === query && mode === semantic) return;
