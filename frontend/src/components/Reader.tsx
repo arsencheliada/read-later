@@ -3,3 +3,4 @@ import { api, type ArticleDetail, type SearchHit } from "../api";
 import { useStore } from "../store";
 
 export default function Reader({ id }: { id: number }) {
+  const patch = useStore((s) => s.patch);
