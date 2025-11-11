@@ -5,3 +5,4 @@ import { useStore } from "../store";
 export default function Reader({ id }: { id: number }) {
   const patch = useStore((s) => s.patch);
   const remove = useStore((s) => s.remove);
+  const [article, setArticle] = useState<ArticleDetail | null>(null);
