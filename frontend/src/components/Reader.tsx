@@ -16,3 +16,13 @@ export default function Reader({ id }: { id: number }) {
       setArticle(a);
       setTagText(a.tags.join(", "));
       lastSent.current = a.progress;
+      // Continue where the reader stopped last time.
+      if (a.progress > 0 && a.progress < 95) {
+        requestAnimationFrame(() => window.scrollTo({ top: (document.body.scrollHeight - window.innerHeight) * (a.progress / 100) }));
+      } else {
+        window.scrollTo({ top: 0 });
+      }
+    }, (e: Error) => setFailed(e.message));
+    api.related(id).then(setRelated, () => setRelated([]));
+  }, [id]);
+
