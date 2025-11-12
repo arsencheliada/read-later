@@ -26,3 +26,6 @@ export default function Reader({ id }: { id: number }) {
     api.related(id).then(setRelated, () => setRelated([]));
   }, [id]);
 
+  // Save reading progress every 10%, which also marks the article read at the end.
+  useEffect(() => {
+    if (!article) return;
