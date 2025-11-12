@@ -9,3 +9,10 @@ export default function Reader({ id }: { id: number }) {
   const [related, setRelated] = useState<SearchHit[]>([]);
   const [failed, setFailed] = useState<string | null>(null);
   const [tagText, setTagText] = useState("");
+  const lastSent = useRef(0);
+
+  useEffect(() => {
+    api.get(id).then((a) => {
+      setArticle(a);
+      setTagText(a.tags.join(", "));
+      lastSent.current = a.progress;
