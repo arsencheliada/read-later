@@ -8,3 +8,4 @@ export default function Reader({ id }: { id: number }) {
   const [article, setArticle] = useState<ArticleDetail | null>(null);
   const [related, setRelated] = useState<SearchHit[]>([]);
   const [failed, setFailed] = useState<string | null>(null);
+  const [tagText, setTagText] = useState("");
