@@ -29,3 +29,4 @@ export default function Reader({ id }: { id: number }) {
   // Save reading progress every 10%, which also marks the article read at the end.
   useEffect(() => {
     if (!article) return;
+    let timer: number | undefined;
