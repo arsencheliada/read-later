@@ -30,3 +30,6 @@ export default function Reader({ id }: { id: number }) {
   useEffect(() => {
     if (!article) return;
     let timer: number | undefined;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(async () => {
