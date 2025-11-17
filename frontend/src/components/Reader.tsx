@@ -34,3 +34,6 @@ export default function Reader({ id }: { id: number }) {
       window.clearTimeout(timer);
       timer = window.setTimeout(async () => {
         const scrollable = document.body.scrollHeight - window.innerHeight;
+        const pct = scrollable <= 0 ? 100 : Math.min(100, Math.round((window.scrollY / scrollable) * 100));
+        if (Math.abs(pct - lastSent.current) >= 10 || (pct >= 95 && lastSent.current < 95)) {
+          lastSent.current = pct;
