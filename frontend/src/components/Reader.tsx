@@ -33,3 +33,4 @@ export default function Reader({ id }: { id: number }) {
     const onScroll = () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(async () => {
+        const scrollable = document.body.scrollHeight - window.innerHeight;
