@@ -37,3 +37,15 @@ export default function Reader({ id }: { id: number }) {
         const pct = scrollable <= 0 ? 100 : Math.min(100, Math.round((window.scrollY / scrollable) * 100));
         if (Math.abs(pct - lastSent.current) >= 10 || (pct >= 95 && lastSent.current < 95)) {
           lastSent.current = pct;
+          const updated = await patch(id, { progress: pct });
+          if (updated) setArticle((a) => (a ? { ...a, ...updated } : a));
+        }
+      }, 400);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+    };
+  }, [article?.id, id, patch]);
+
