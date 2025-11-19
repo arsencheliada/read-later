@@ -53,3 +53,7 @@ export default function Reader({ id }: { id: number }) {
   if (!article) return <p className="muted">Loading...</p>;
 
   const update = async (data: Parameters<typeof patch>[1]) => {
+    const updated = await patch(id, data);
+    if (updated) setArticle({ ...article, ...updated });
+  };
+
