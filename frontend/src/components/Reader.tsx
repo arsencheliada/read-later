@@ -52,3 +52,4 @@ export default function Reader({ id }: { id: number }) {
   if (failed) return <p className="empty">{failed}</p>;
   if (!article) return <p className="muted">Loading...</p>;
 
+  const update = async (data: Parameters<typeof patch>[1]) => {
