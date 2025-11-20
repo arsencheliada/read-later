@@ -62,3 +62,31 @@ export default function Reader({ id }: { id: number }) {
     if (tags.join(",") !== article.tags.join(",")) void update({ tags });
   };
 
+  const paragraphs = (article.content ?? "").split(/\n+/).filter((p) => p.trim());
+
+  return (
+    <div className="reader">
+      <div className="progress" style={{ width: `${article.progress}%` }} />
+      <div className="reader-bar">
+        <button onClick={() => (window.location.hash = "")}>Back</button>
+        <div className="card-actions">
+          <button className={article.is_favorite ? "on" : ""} onClick={() => update({ is_favorite: !article.is_favorite })}>
+            {article.is_favorite ? "Starred" : "Star"}
+          </button>
+          <button onClick={() => update({ is_read: !article.is_read })}>{article.is_read ? "Mark unread" : "Mark done"}</button>
+          <a className="button" href={article.url} target="_blank" rel="noreferrer">
+            Original
+          </a>
+          <button
+            className="danger"
+            onClick={async () => {
+              await remove(id);
+              window.location.hash = "";
+            }}
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <header>
