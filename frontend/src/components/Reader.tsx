@@ -58,3 +58,7 @@ export default function Reader({ id }: { id: number }) {
   };
 
   const saveTags = () => {
+    const tags = tagText.split(",").map((t) => t.trim()).filter(Boolean);
+    if (tags.join(",") !== article.tags.join(",")) void update({ tags });
+  };
+
