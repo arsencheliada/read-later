@@ -90,3 +90,35 @@ export default function Reader({ id }: { id: number }) {
       </div>
 
       <header>
+        <div className="meta">
+          <span>{article.site}</span>
+          {article.author && <span>{article.author}</span>}
+          {article.published && <span>{article.published}</span>}
+          <span>{article.reading_minutes} min read</span>
+        </div>
+        <h1>{article.title}</h1>
+        <input className="tag-input" value={tagText} placeholder="Add tags, comma separated" onChange={(e) => setTagText(e.target.value)} onBlur={saveTags} onKeyDown={(e) => e.key === "Enter" && saveTags()} />
+      </header>
+
+      <div className="content">
+        {paragraphs.map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+      </div>
+
+      {related.length > 0 && (
+        <footer className="related">
+          <h3>Related in your library</h3>
+          {related.map((r) => (
+            <a key={r.article.id} href={`#/a/${r.article.id}`}>
+              <b>{r.article.title}</b>
+              <span className="muted">
+                {r.article.site} · {r.article.reading_minutes} min
+              </span>
+            </a>
+          ))}
+        </footer>
+      )}
+    </div>
+  );
+}
