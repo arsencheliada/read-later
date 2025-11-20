@@ -57,3 +57,4 @@ export default function Reader({ id }: { id: number }) {
     if (updated) setArticle({ ...article, ...updated });
   };
 
+  const saveTags = () => {
