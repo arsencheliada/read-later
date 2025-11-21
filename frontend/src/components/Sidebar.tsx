@@ -2,3 +2,10 @@ import { useState, type FormEvent } from "react";
 import type { ArticleState } from "../api";
 import { useStore } from "../store";
 
+const VIEWS: { key: ArticleState; label: string }[] = [
+  { key: "unread", label: "Unread" },
+  { key: "favorites", label: "Favorites" },
+  { key: "read", label: "Archive" },
+  { key: "all", label: "Everything" },
+];
+
