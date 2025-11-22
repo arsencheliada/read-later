@@ -10,3 +10,4 @@ const VIEWS: { key: ArticleState; label: string }[] = [
 ];
 
 function SaveForm() {
+  const save = useStore((s) => s.save);
