@@ -21,3 +21,7 @@ function SaveForm() {
     e.preventDefault();
     if (!url.trim()) return;
     setBusy(true);
+    if (bulk) {
+      await importText(url);
+      setUrl("");
+    } else {
