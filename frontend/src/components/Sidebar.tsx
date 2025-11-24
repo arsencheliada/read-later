@@ -14,3 +14,4 @@ function SaveForm() {
   const importText = useStore((s) => s.importText);
   const [url, setUrl] = useState("");
   const [tags, setTags] = useState("");
+  const [bulk, setBulk] = useState(false);
