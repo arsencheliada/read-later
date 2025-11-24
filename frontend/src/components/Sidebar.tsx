@@ -17,3 +17,7 @@ function SaveForm() {
   const [bulk, setBulk] = useState(false);
   const [busy, setBusy] = useState(false);
 
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!url.trim()) return;
+    setBusy(true);
