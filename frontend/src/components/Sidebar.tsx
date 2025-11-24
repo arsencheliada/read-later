@@ -15,3 +15,5 @@ function SaveForm() {
   const [url, setUrl] = useState("");
   const [tags, setTags] = useState("");
   const [bulk, setBulk] = useState(false);
+  const [busy, setBusy] = useState(false);
+
