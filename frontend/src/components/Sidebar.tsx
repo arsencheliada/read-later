@@ -25,3 +25,34 @@ function SaveForm() {
       await importText(url);
       setUrl("");
     } else {
+      const ok = await save(url.trim(), tags.split(",").map((t) => t.trim()).filter(Boolean));
+      if (ok) {
+        setUrl("");
+        setTags("");
+      }
+    }
+    setBusy(false);
+  };
+
+  return (
+    <form className="save" onSubmit={submit}>
+      {bulk ? (
+        <textarea rows={5} placeholder="Paste links, one per line. Other text is ignored." value={url} onChange={(e) => setUrl(e.target.value)} />
+      ) : (
+        <>
+          <input placeholder="Paste a link to read later" value={url} onChange={(e) => setUrl(e.target.value)} autoFocus />
+          <input placeholder="Tags, comma separated (optional)" value={tags} onChange={(e) => setTags(e.target.value)} />
+        </>
+      )}
+      <div className="save-row">
+        <button className="primary" disabled={busy || !url.trim()}>
+          {bulk ? "Import" : "Save"}
+        </button>
+        <button type="button" className="link" onClick={() => setBulk(!bulk)}>
+          {bulk ? "Single link" : "Import a list"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
