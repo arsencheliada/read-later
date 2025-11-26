@@ -57,3 +57,5 @@ function SaveForm() {
 }
 
 function WeekChart() {
+  const stats = useStore((s) => s.stats);
+  if (!stats) return null;
