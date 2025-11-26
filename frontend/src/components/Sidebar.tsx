@@ -59,3 +59,22 @@ function SaveForm() {
 function WeekChart() {
   const stats = useStore((s) => s.stats);
   if (!stats) return null;
+  const max = Math.max(1, ...stats.reads_by_day.map((d) => d.count));
+  return (
+    <div className="week">
+      <div className="week-head">
+        <b>{stats.read_last_7_days}</b> read this week
+        <span className="muted"> · {stats.minutes_read_last_7_days} min</span>
+      </div>
+      <div className="bars">
+        {stats.reads_by_day.map((d) => (
+          <div key={d.date} title={`${d.date}: ${d.count}`}>
+            <span style={{ height: `${(d.count / max) * 100}%` }} />
+            <small>{new Date(d.date + "T12:00:00").toLocaleDateString("en", { weekday: "narrow" })}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
