@@ -82,3 +82,34 @@ export default function Sidebar() {
   const { state, tag, stats, tags, setFilter } = useStore();
   const counts: Partial<Record<ArticleState, number>> = stats ? { unread: stats.unread, favorites: stats.favorites, all: stats.total } : {};
 
+  const go = (f: { state?: ArticleState; tag?: string | null }) => {
+    window.location.hash = "";
+    setFilter(f);
+  };
+
+  return (
+    <aside>
+      <h1 onClick={() => go({ state: "unread", tag: null })}>Read Later</h1>
+      <SaveForm />
+      <nav>
+        {VIEWS.map((v) => (
+          <button key={v.key} className={state === v.key && !tag ? "active" : ""} onClick={() => go({ state: v.key, tag: null })}>
+            {v.label}
+            {counts[v.key] !== undefined && <span>{counts[v.key]}</span>}
+          </button>
+        ))}
+      </nav>
+      {stats && stats.unread_minutes > 0 && <p className="muted">{stats.unread_minutes} minutes of reading in the queue</p>}
+      {tags.length > 0 && (
+        <div className="tags">
+          {tags.map((t) => (
+            <button key={t.name} className={tag === t.name ? "tag active" : "tag"} onClick={() => go({ state: "all", tag: tag === t.name ? null : t.name })}>
+              {t.name} <small>{t.count}</small>
+            </button>
+          ))}
+        </div>
+      )}
+      <WeekChart />
+    </aside>
+  );
+}
