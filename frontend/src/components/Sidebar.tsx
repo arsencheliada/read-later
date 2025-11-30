@@ -80,3 +80,5 @@ function WeekChart() {
 
 export default function Sidebar() {
   const { state, tag, stats, tags, setFilter } = useStore();
+  const counts: Partial<Record<ArticleState, number>> = stats ? { unread: stats.unread, favorites: stats.favorites, all: stats.total } : {};
+
