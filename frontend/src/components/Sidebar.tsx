@@ -78,3 +78,5 @@ function WeekChart() {
   );
 }
 
+export default function Sidebar() {
+  const { state, tag, stats, tags, setFilter } = useStore();
