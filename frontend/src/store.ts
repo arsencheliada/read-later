@@ -14,3 +14,17 @@ type Store = {
   tags: TagCount[];
   loading: boolean;
   error: string | null;
+  notice: string | null;
+
+  setFilter: (f: Partial<Pick<Store, "state" | "tag" | "sort">>) => void;
+  setQuery: (q: string, semantic: boolean) => void;
+  load: (opts?: { more?: boolean; quiet?: boolean }) => Promise<void>;
+  loadSidebar: () => Promise<void>;
+  save: (url: string, tags: string[]) => Promise<boolean>;
+  importText: (text: string) => Promise<void>;
+  patch: (id: number, data: ArticlePatch) => Promise<Article | null>;
+  remove: (id: number) => Promise<void>;
+  refetch: (id: number) => Promise<void>;
+  dismiss: () => void;
+};
+
