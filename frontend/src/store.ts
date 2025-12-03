@@ -28,3 +28,5 @@ type Store = {
   dismiss: () => void;
 };
 
+const message = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong");
+
