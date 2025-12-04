@@ -81,3 +81,4 @@ export const useStore = create<Store>((set, get) => ({
 
   save: async (url, tags) => {
     try {
+      const before = get().stats?.total ?? 0;
