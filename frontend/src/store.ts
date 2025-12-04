@@ -43,3 +43,17 @@ export const useStore = create<Store>((set, get) => ({
   tags: [],
   loading: false,
   error: null,
+  notice: null,
+
+  setFilter: (f) => {
+    set(f);
+    void get().load();
+  },
+
+  setQuery: (query, semantic) => {
+    set({ query, semantic });
+    void get().load();
+  },
+
+  load: async ({ more = false, quiet = false } = {}) => {
+    const { state, tag, sort, query, semantic, items } = get();
