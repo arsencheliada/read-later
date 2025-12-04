@@ -57,3 +57,9 @@ export const useStore = create<Store>((set, get) => ({
 
   load: async ({ more = false, quiet = false } = {}) => {
     const { state, tag, sort, query, semantic, items } = get();
+    if (!quiet) set({ loading: true });
+    try {
+      if (query.trim().length >= 2 && semantic) {
+        set({ hits: await api.search(query.trim(), state, tag), loading: false, error: null });
+        return;
+      }
