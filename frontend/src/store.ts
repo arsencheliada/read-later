@@ -72,3 +72,12 @@ export const useStore = create<Store>((set, get) => ({
 
   loadSidebar: async () => {
     try {
+      const [stats, tags] = await Promise.all([api.stats(), api.tags()]);
+      set({ stats, tags });
+    } catch (e) {
+      set({ error: message(e) });
+    }
+  },
+
+  save: async (url, tags) => {
+    try {
