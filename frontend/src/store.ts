@@ -82,3 +82,5 @@ export const useStore = create<Store>((set, get) => ({
   save: async (url, tags) => {
     try {
       const before = get().stats?.total ?? 0;
+      const article = await api.save(url, tags);
+      await Promise.all([get().load({ quiet: true }), get().loadSidebar()]);
