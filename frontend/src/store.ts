@@ -30,3 +30,16 @@ type Store = {
 
 const message = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong");
 
+export const useStore = create<Store>((set, get) => ({
+  state: "unread",
+  tag: null,
+  sort: "newest",
+  query: "",
+  semantic: true,
+  items: [],
+  total: 0,
+  hits: null,
+  stats: null,
+  tags: [],
+  loading: false,
+  error: null,
