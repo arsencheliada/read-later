@@ -63,3 +63,12 @@ export const useStore = create<Store>((set, get) => ({
         set({ hits: await api.search(query.trim(), state, tag), loading: false, error: null });
         return;
       }
+      const page = await api.list({ state, tag, sort, q: query.trim(), offset: more ? items.length : 0 });
+      set({ items: more ? [...items, ...page.items] : page.items, total: page.total, hits: null, loading: false, error: null });
+    } catch (e) {
+      set({ error: message(e), loading: false });
+    }
+  },
+
+  loadSidebar: async () => {
+    try {
