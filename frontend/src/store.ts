@@ -96,3 +96,14 @@ export const useStore = create<Store>((set, get) => ({
   importText: async (text) => {
     try {
       const r = await api.importText(text);
+      const parts = [`${r.added} added`, `${r.duplicates} already saved`];
+      if (r.invalid.length) parts.push(`${r.invalid.length} skipped`);
+      set({ notice: `Import: ${parts.join(", ")}`, error: null });
+      await Promise.all([get().load({ quiet: true }), get().loadSidebar()]);
+    } catch (e) {
+      set({ error: message(e) });
+    }
+  },
+
+  patch: async (id, data) => {
+    try {
