@@ -84,3 +84,14 @@ export const useStore = create<Store>((set, get) => ({
       const before = get().stats?.total ?? 0;
       const article = await api.save(url, tags);
       await Promise.all([get().load({ quiet: true }), get().loadSidebar()]);
+      const isNew = (get().stats?.total ?? 0) > before;
+      set({ notice: isNew ? "Saved. Fetching the article..." : `Already in your list: ${article.title ?? article.url}`, error: null });
+      return true;
+    } catch (e) {
+      set({ error: message(e) });
+      return false;
+    }
+  },
+
+  importText: async (text) => {
+    try {
