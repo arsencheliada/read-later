@@ -95,3 +95,4 @@ export const useStore = create<Store>((set, get) => ({
 
   importText: async (text) => {
     try {
+      const r = await api.importText(text);
