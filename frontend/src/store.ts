@@ -107,3 +107,17 @@ export const useStore = create<Store>((set, get) => ({
 
   patch: async (id, data) => {
     try {
+      const updated = await api.patch(id, data);
+      set({
+        items: get().items.map((a) => (a.id === id ? updated : a)),
+        hits: get().hits?.map((h) => (h.article.id === id ? { ...h, article: updated } : h)) ?? null,
+      });
+      void get().loadSidebar();
+      return updated;
+    } catch (e) {
+      set({ error: message(e) });
+      return null;
+    }
+  },
+
+  remove: async (id) => {
