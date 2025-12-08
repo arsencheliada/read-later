@@ -132,3 +132,13 @@ export const useStore = create<Store>((set, get) => ({
 
   refetch: async (id) => {
     try {
+      const updated = await api.refetch(id);
+      set({ items: get().items.map((a) => (a.id === id ? updated : a)) });
+    } catch (e) {
+      set({ error: message(e) });
+    }
+  },
+
+  dismiss: () => set({ error: null, notice: null }),
+}));
+
