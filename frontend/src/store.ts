@@ -121,3 +121,14 @@ export const useStore = create<Store>((set, get) => ({
   },
 
   remove: async (id) => {
+    try {
+      await api.remove(id);
+      set({ items: get().items.filter((a) => a.id !== id), hits: get().hits?.filter((h) => h.article.id !== id) ?? null, total: get().total - 1 });
+      void get().loadSidebar();
+    } catch (e) {
+      set({ error: message(e) });
+    }
+  },
+
+  refetch: async (id) => {
+    try {
