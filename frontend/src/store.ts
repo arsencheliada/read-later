@@ -143,3 +143,4 @@ export const useStore = create<Store>((set, get) => ({
 }));
 
 /** True while some saved link is still being downloaded, so the list keeps polling. */
+export const selectPending = (s: Store) => s.items.some((a) => a.status === "queued" || a.status === "fetching");
