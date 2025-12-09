@@ -142,3 +142,4 @@ export const useStore = create<Store>((set, get) => ({
   dismiss: () => set({ error: null, notice: null }),
 }));
 
+/** True while some saved link is still being downloaded, so the list keeps polling. */
